@@ -1,2 +1,0 @@
-# maryamelora
-Luxury Jewellery Store
