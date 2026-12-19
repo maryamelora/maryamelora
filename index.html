@@ -715,50 +715,74 @@ footer p{color:var(--muted);font-size:11px;line-height:2}
   </div>
 </div>
   
-<script>
-const catalog={
-  white:{name:'White Clutcher',price:150},
-  black:{name:'Black Clutcher',price:150},
-  rings:{name:'Rings',price:150},
-  tops:{name:'Tops',price:350}
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCXqIHrv53zeA5dxxGHEwPovyJ9i_TgcFw",
+  authDomain: "maryam-elora.firebaseapp.com",
+  projectId: "maryam-elora",
+  storageBucket: "maryam-elora.firebasestorage.app",
+  messagingSenderId: "519786858403",
+  appId: "1:519786858403:web:085f30ec1ceb247ae57c16",
+  measurementId: "G-SF4M0QEBN9"
 };
 
-let cart={};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-function money(value){
-  return 'Rs. '+Number(value).toLocaleString('en-PK');
+const catalog = {
+  white: {name:'White Clutcher',price:150},
+  black: {name:'Black Clutcher',price:150},
+  rings: {name:'Rings',price:150},
+  tops: {name:'Tops',price:350}
+};
+
+let cart = {};
+
+function money(value) {
+  return 'Rs. ' + Number(value).toLocaleString('en-PK');
 }
 
-function addToCart(id){
-  cart[id]=(cart[id]||0)+1;
+function addToCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
   updateCart();
-  showToast(catalog[id].name+' added to bag');
+  showToast(catalog[id].name + ' added to bag');
 }
 
-function changeQty(id,amount){
-  if(!cart[id])return;
-  cart[id]+=amount;
-  if(cart[id]<=0)delete cart[id];
+function changeQty(id, amount) {
+  if (!cart[id]) return;
+  cart[id] += amount;
+  if (cart[id] <= 0) delete cart[id];
   updateCart();
 }
 
-function updateCart(){
-  const count=Object.values(cart).reduce((a,b)=>a+b,0);
-  document.getElementById('cart-count').textContent=count;
+function updateCart() {
+  const entries = Object.entries(cart);
+  const count = Object.values(cart).reduce((a,b) => a+b, 0);
 
-  const items=document.getElementById('cart-items');
-  const entries=Object.entries(cart);
+  document.getElementById('cart-count').textContent = count;
 
-  if(!entries.length){
-    items.innerHTML='<p class="empty-cart">Your bag is empty. Find a little something you love.</p>';
-  }else{
-    items.innerHTML=entries.map(([id,qty])=>{
-      const item=catalog[id];
+  const items = document.getElementById('cart-items');
+
+  if (!entries.length) {
+    items.innerHTML = '<p class="empty-cart">Your bag is empty.</p>';
+  } else {
+    items.innerHTML = entries.map(([id,qty]) => {
+      const item = catalog[id];
       return `
         <div class="cart-row">
           <div>
             <strong>${item.name}</strong>
-            <small>${money(item.price)} each · ${money(item.price*qty)}</small>
+            <small>${money(item.price)} each · ${money(item.price * qty)}</small>
           </div>
           <div class="qty-controls">
             <button onclick="changeQty('${id}',-1)">−</button>
@@ -769,58 +793,119 @@ function updateCart(){
     }).join('');
   }
 
-  const total=entries.reduce((sum,[id,qty])=>sum+catalog[id].price*qty,0);
-  document.getElementById('cart-total').textContent=money(total);
+  const total = entries.reduce(
+    (sum,[id,qty]) => sum + catalog[id].price * qty, 0
+  );
+
+  document.getElementById('cart-total').textContent = money(total);
 }
 
-function openCart(){
+function openCart() {
   document.getElementById('cart-overlay').classList.add('open');
   updateCart();
 }
 
-function closeCart(){
+function closeCart() {
   document.getElementById('cart-overlay').classList.remove('open');
 }
 
-function overlayClose(event){
-  if(event.target.id==='cart-overlay')closeCart();
-}
-
-function copyOrder(){
-  const entries=Object.entries(cart);
-  if(!entries.length){
+function openCheckout() {
+  if (!Object.keys(cart).length) {
     showToast('Your bag is empty');
     return;
   }
 
-  let total=0;
-  const lines=['Maryam Elora Order'];
-
-  entries.forEach(([id,qty])=>{
-    const item=catalog[id];
-    const subtotal=item.price*qty;
-    total+=subtotal;
-    lines.push(item.name+' x '+qty+' - '+money(subtotal));
-  });
-
-  lines.push('Total: '+money(total));
-  const summary=lines.join('\n');
-
-  navigator.clipboard.writeText(summary)
-    .then(()=>showToast('Order summary copied'))
-    .catch(()=>showToast('Please copy the order manually'));
+  closeCart();
+  document.getElementById('checkout-overlay').classList.add('open');
 }
 
-function showToast(message){
-  const toast=document.getElementById('toast');
-  toast.textContent=message;
+function closeCheckout() {
+  document.getElementById('checkout-overlay').classList.remove('open');
+}
+
+function overlayClose(event) {
+  if (event.target.id === 'cart-overlay') closeCart();
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
   toast.classList.add('show');
-  setTimeout(()=>toast.classList.remove('show'),2200);
+  setTimeout(() => toast.classList.remove('show'), 2500);
 }
 
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape')closeCart();
+document.getElementById('checkout-form').addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const button = this.querySelector('button[type="submit"]');
+  const name = document.getElementById('customer-name').value.trim();
+  const phone = document.getElementById('customer-phone').value.trim();
+  const address = document.getElementById('customer-address').value.trim();
+
+  if (!Object.keys(cart).length) {
+    showToast('Your bag is empty');
+    return;
+  }
+
+  if (!name || !phone || !address) {
+    showToast('Please complete all details');
+    return;
+  }
+
+  const items = Object.entries(cart).map(([id,qty]) => ({
+    name: catalog[id].name,
+    quantity: qty,
+    price: catalog[id].price
+  }));
+
+  const total = items.reduce(
+    (sum,item) => sum + item.price * item.quantity, 0
+  );
+
+  button.disabled = true;
+  button.textContent = 'PLACING ORDER...';
+
+  try {
+    await addDoc(collection(db, 'orders'), {
+      customerName: name,
+      phone: phone,
+      address: address,
+      items: items,
+      total: total,
+      status: 'Pending',
+      createdAt: serverTimestamp()
+    });
+
+    this.reset();
+    cart = {};
+    updateCart();
+    closeCheckout();
+
+    showToast('Order placed successfully! Thank you.');
+
+  } catch (error) {
+    console.error('Order error:', error);
+    showToast('Order failed. Please try again.');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'CONFIRM ORDER';
+  }
 });
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeCart();
+    closeCheckout();
+  }
+});
+
+window.addToCart = addToCart;
+window.changeQty = changeQty;
+window.openCart = openCart;
+window.closeCart = closeCart;
+window.openCheckout = openCheckout;
+window.closeCheckout = closeCheckout;
+window.overlayClose = overlayClose;
 
 updateCart();
 </script>
