@@ -487,6 +487,39 @@ footer p{color:var(--muted);font-size:11px;line-height:2}
   .product img{height:300px}
   .wordmark{font-size:20px}
 }
+#checkout-form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:22px;
+}
+
+#checkout-form label{
+  color:var(--gold);
+  font-size:12px;
+}
+
+#checkout-form input,
+#checkout-form textarea{
+  width:100%;
+  padding:13px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--cream);
+  font:inherit;
+  font-size:13px;
+  outline:none;
+}
+
+#checkout-form textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+#checkout-form input:focus,
+#checkout-form textarea:focus{
+  border-color:var(--gold);
+}
 </style>
 </head>
 
@@ -659,7 +692,29 @@ footer p{color:var(--muted);font-size:11px;line-height:2}
 </div>
 
 <div class="toast" id="toast"></div>
+  <!-- Checkout Form -->
+<div class="cart-overlay" id="checkout-overlay">
+  <div class="cart-panel">
+    <div class="cart-head">
+      <h2>Complete Your Order</h2>
+      <button class="close-cart" onclick="closeCheckout()">×</button>
+    </div>
 
+    <form id="checkout-form">
+      <label>Full Name</label>
+      <input type="text" id="customer-name" required placeholder="Enter your name">
+
+      <label>Phone Number</label>
+      <input type="tel" id="customer-phone" required placeholder="03XXXXXXXXX">
+
+      <label>Delivery Address</label>
+      <textarea id="customer-address" required placeholder="Enter your complete address"></textarea>
+
+      <button type="submit" class="cart-action">CONFIRM ORDER</button>
+    </form>
+  </div>
+</div>
+  
 <script>
 const catalog={
   white:{name:'White Clutcher',price:150},
