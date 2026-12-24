@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maryam Elora | Jewellery & Accessories</title>
+<style>
+:root {
+  --brown: #38251f;
+  --beige: #d8c4a5;
+  --cream: #f3eadc;
+  --black: #171311;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: var(--cream);
+  color: var(--black);
+}
+header {
+  background: var(--brown);
+  color: var(--beige);
+  text-align: center;
+  padding: 38px 15px;
+}
+header h1 {
+  font-size: 39px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  margin: 0;
+}
+header p {
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+nav {
+  background: var(--beige);
+  text-align: center;
+  padding: 16px 5px;
+}
+nav a {
+  color: var(--black);
+  text-decoration: none;
+  margin: 0 12px;
+  font-size: 13px;
+}
+.hero {
+  text-align: center;
+  padding: 85px 20px;
+  background: var(--cream);
+}
+.hero h2 {
+  font-size: 38px;
+  font-weight: normal;
+  color: var(--brown);
+}
+.hero p {
+  line-height: 1.9;
+  font-size: 15px;
+}
+.btn {
+  display: inline-block;
+  background: var(--brown);
+  color: var(--beige);
+  padding: 14px 28px;
+  text-decoration: none;
+  margin-top: 18px;
+  letter-spacing: 1px;
+}
+section {
+  padding: 55px 20px;
+  text-align: center;
+}
+section h2 {
+  color: var(--brown);
+  font-weight: normal;
+  font-size: 29px;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 20px;
+  max-width: 950px;
+  margin: 30px auto;
+}
+.product {
+  background: #e7d8c2;
+  padding: 35px 20px;
+  border: 1px solid #c8b394;
+}
+.product h3 {
+  color: var(--brown);
+  font-weight: normal;
+}
+.product p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+#about {
+  background: var(--beige);
+}
+footer {
+  background: var(--black);
+  color: var(--beige);
+  text-align: center;
+  padding: 30px 15px;
+  line-height: 1.8;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Maryam Elora</h1>
+<p>JEWELLERY & HAIR ACCESSORIES</p>
+</header>
+
+<nav>
+<a href="#home">HOME</a>
+<a href="#shop">COLLECTION</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
+</nav>
+
+<div class="hero" id="home">
+<p>WELCOME TO MARYAM ELORA</p>
+<h2>Elegance in Every Detail</h2>
+<p>Discover beautiful jewellery and accessories,<br>
+carefully selected to add charm to your everyday style.</p>
+<a class="btn" href="#shop">EXPLORE COLLECTION</a>
+</div>
+
+<section id="shop">
+<h2>Our Collection</h2>
+<p>Find something beautiful for every occasion.</p>
+<div class="products">
+<div class="product">
+<h3>Earrings</h3>
+<p>Elegant designs for your everyday style.</p>
+</div>
+<div class="product">
+<h3>Rings</h3>
+<p>Simple pieces with timeless beauty.</p>
+</div>
+<div class="product">
+<h3>Necklaces</h3>
+<p>Beautiful details, effortless elegance.</p>
+</div>
+<div class="product">
+<h3>Hair Accessories</h3>
+<p>Little details that complete your look.</p>
+</div>
+<div class="product">
+<h3>Bracelets</h3>
+<p>Delicate designs for every moment.</p>
+</div>
+</div>
+</section>
+
+<section id="about">
+<h2>About Maryam Elora</h2>
+<p>Welcome to Maryam Elora — your destination for<br>
+beautiful jewellery and thoughtfully selected accessories.</p>
+<p>Every piece has its own beauty.</p>
+</section>
+
+<section id="contact">
+<h2>Get in Touch</h2>
+<p>Found something you love? Send us a message!</p>
+<a class="btn" href="https://www.instagram.com/maryamelora/">SHOP WITH US</a>
+</section>
+
+<footer>
+<p>Maryam Elora ♡</p>
+<p>Thank you for being a part of our family.</p>
+</footer>
+
+</body>
+</html>
