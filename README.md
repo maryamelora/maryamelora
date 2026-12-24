@@ -1,16 +1,21 @@
-Luxury Jewellery 
+Maryam Elora ♡
 
-<!--
-**maryamelora/maryamelora** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Luxury Stainless Steel Jewellery & Accessories✨
 
-Here are some ideas to get you started:
+Welcome to Maryam Elora, where elegance meets simplicity.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+We offer beautiful and carefully selected jewellery and accessories to add a little charm to your everyday style.🫶🏻
+
+Our Collection
+
+* Stainless Steel Jewellery
+* Earrings & Rings
+* Necklaces & Pendants
+* Bracelets
+* Hair Accessories
+
+♡ Follow Us
+
+Instagram: https://www.instagram.com/maryamelora?gwpx=bWxxdzdpNDd6NWt6&utm_source=qr
+
+Thank you for being a part of the Maryam Elora family! 🖤
