@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211812">
+<title>Product | Maryam Elora</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --dark:#211812;
+ --brown:#38291f;
+ --cream:#faf5ed;
+ --beige:#ead9c2;
+ --gold:#c6a477;
+ --text:#33251c;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--cream);
+ color:var(--text);font-family:'DM Sans',sans-serif;
+}
+.topbar{
+ background:var(--dark);color:white;text-align:center;
+ padding:11px;font-size:11px;letter-spacing:2px;
+}
+header{
+ background:var(--dark);color:white;padding:20px 6%;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap;
+}
+.logo{font:25px 'Playfair Display',serif;color:#f0d9b9}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#f5e8d7;text-decoration:none;font-size:12px}
+.container{max-width:1050px;margin:auto;padding:35px 18px}
+.back{color:#806347;text-decoration:none;font-size:12px}
+.product{
+ display:grid;grid-template-columns:1fr 1fr;gap:35px;
+ margin-top:25px;background:white;padding:20px;
+ border-radius:20px;border:1px solid #eee2d4;
+}
+.product-image{
+ width:100%;height:440px;object-fit:cover;
+ border-radius:15px;background:#eee2d4;
+}
+.gallery{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:9px;margin-top:12px;
+}
+.thumb{
+ width:100%;height:85px;object-fit:cover;
+ border-radius:9px;cursor:pointer;
+ border:2px solid transparent;
+}
+.thumb.active{border-color:var(--gold)}
+.info{padding:18px 8px}
+.category{color:#a1815d;font-size:11px;letter-spacing:2px}
+h1{font:600 36px 'Playfair Display',serif;margin:12px 0}
+.price{font-size:23px;font-weight:700;color:#765234}
+.description{font-size:14px;line-height:1.9;color:#806b57;margin:20px 0}
+.label{font-size:12px;font-weight:700;margin:20px 0 10px}
+.colours{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+}
+.colour{
+ border:1px solid #d8c6b2;background:white;
+ padding:10px 7px;border-radius:22px;cursor:pointer;
+ font-size:11px;color:var(--text);
+}
+.colour.active{background:var(--dark);color:white}
+.qty{display:flex;align-items:center;gap:15px}
+.qty button{
+ border:0;background:#eadbca;width:34px;height:34px;
+ border-radius:50%;font-size:18px;cursor:pointer;
+}
+.stock{font-size:12px;color:#55704d;margin-top:18px}
+.button{
+ display:block;width:100%;padding:15px;border:0;
+ border-radius:25px;background:var(--dark);
+ color:white;font-weight:700;cursor:pointer;margin-top:13px;
+}
+.button.secondary{background:#eee2d4;color:var(--dark)}
+.section{
+ background:white;border:1px solid #eee2d4;
+ padding:28px;border-radius:18px;margin-top:25px;
+}
+.section h2{
+ font:27px 'Playfair Display',serif;text-align:center;
+ margin:0 0 12px;
+}
+.section p{
+ text-align:center;color:#806b57;font-size:13px;line-height:1.8;
+}
+.payment{
+ background:#f5eee4;padding:18px;border-radius:12px;
+ margin-top:20px;font-size:13px;line-height:2;
+}
+.payment strong{color:#63472f}
+.bank{
+ margin-top:12px;padding:18px;background:white;
+ border:1px solid #e6d7c6;border-radius:12px;
+ line-height:2.3;
+}
+.review-link{
+ display:inline-block;margin-top:18px;
+ padding:13px 25px;background:var(--dark);
+ color:white;text-decoration:none;border-radius:25px;
+ font-size:12px;font-weight:700;
+}
+footer{
+ background:var(--dark);color:#ead9c2;
+ text-align:center;padding:30px 15px;margin-top:35px;
+ font-size:12px;line-height:2;
+}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:650px){
+ header{justify-content:space-between;text-align:center}
+ .product{grid-template-columns:1fr;gap:10px;padding:12px}
+ .product-image{height:300px}
+ .thumb{height:72px}
+ .info{padding:10px}
+ h1{font-size:29px}
+ .section{padding:22px 15px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">♡ A LITTLE DREAM, MADE WITH LOVE ♡</div>
+
+<header>
+ <div class="logo">Maryam Elora</div>
+ <nav>
+  <a href="shop.html">Shop ♡</a>
+ </nav>
+</header>
+
+<main class="container">
+
+<a href="shop.html" class="back">← BACK TO COLLECTION</a>
+
+<section class="product">
+
+ <div>
+  <img class="product-image" id="image" alt="Product">
+  <div class="gallery" id="gallery"></div>
+ </div>
+
+ <div class="info">
+
+  <div class="category" id="category"></div>
+  <h1 id="name">Loading product...</h1>
+  <div class="price" id="price"></div>
+  <p class="description" id="description"></p>
+
+  <div class="label">Choose your colour ♡</div>
+  <div class="colours" id="colours"></div>
+
+  <div class="label">Quantity</div>
+  <div class="qty">
+   <button onclick="changeQty(-1)">−</button>
+   <strong id="quantity">1</strong>
+   <button onclick="changeQty(1)">+</button>
+  </div>
+
+  <div class="stock">♡ Available - Subject to stock</div>
+
+  <button class="button" onclick="orderNow()">
+   ORDER NOW ♡
+  </button>
+
+  <button class="button secondary" onclick="goReviews()">
+   READ / WRITE REVIEWS ✨
+  </button>
+
+ </div>
+</section>
+
+<section class="section">
+ <h2>How Your Order Works ♡</h2>
+ <p>Your order journey is simple and secure.</p>
+
+ <div class="payment">
+  <strong>Advance Payment Only ♡</strong>
+
+  <div class="bank">
+   ♡ Place your order through our website.<br>
+   ♡ Review your order details on the next page.<br>
+   ♡ Follow the payment instructions provided by Maryam Elora.<br>
+   ♡ Your order will be confirmed after payment is received and verified.
+  </div>
+
+  <p style="text-align:center;margin-top:15px">
+   Thank you for choosing Maryam Elora.
+   Every order is special to us! ♡
+  </p>
+ </div>
+</section>
+
+<section class="section">
+ <h2>Customer Love ♡</h2>
+ <p>Every little review makes our small dream more special.</p>
+ <p>Share your experience and read lovely words from other customers.</p>
+
+ <div style="text-align:center">
+  <a class="review-link" href="reviews.html" id="reviewLink">
+   EXPLORE CUSTOMER REVIEWS ♡
+  </a>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <strong style="font:24px 'Playfair Display'">Maryam Elora ♡</strong><br>
+ Jewellery & Hair Accessories<br>
+ <a href="https://www.instagram.com/maryamelora/">Instagram @maryamelora</a><br>
+ Made with love ✿
+</footer>
+
+<script>
+
+const commonColours=[
+ "Gold","Silver","Rose Gold",
+ "Champagne","Black","White",
+ "Pearl White","Pink","Baby Pink",
+ "Red","Brown","Beige"
+];
+
+const productsData=[
+
+{id:1,name:"Golden Heart Earrings",price:350,category:"Jewellery",description:"A cute heart design to add a little sparkle to your everyday look.",image:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700",colours:commonColours},
+
+{id:2,name:"Elegant Pendant",price:499,category:"Jewellery",description:"A beautiful pendant for your everyday outfits and special moments.",image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700",colours:commonColours},
+
+{id:3,name:"Pretty Pearl Bracelet",price:299,category:"Bracelets",description:"A delicate bracelet with a lovely pearl-inspired look.",image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700",colours:commonColours},
+
+{id:4,name:"Cute Daily Ring",price:250,category:"Rings",description:"A simple and pretty ring for your jewellery collection.",image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700",colours:commonColours},
+
+{id:5,name:"Classic Hair Clutcher",price:199,category:"Hair Accessories",description:"A lovely hair claw for easy everyday styling.",image:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700",colours:commonColours},
+
+{id:6,name:"Pretty Scrunchie",price:120,category:"Hair Accessories",description:"A cute scrunchie to complete your hair look.",image:"https://images.unsplash.com/photo-1590736969955-71cc94901144?w=700",colours:commonColours},
+
+{id:7,name:"Minimal Earrings",price:299,category:"Jewellery",description:"Simple, elegant and easy to pair with your favourite outfits.",image:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700",colours:commonColours},
+
+{id:8,name:"Flower Hair Clip",price:150,category:"Hair Accessories",description:"A sweet little flower clip for a cute hairstyle.",image:"https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=700",colours:commonColours},
+
+{id:9,name:"Charming Bracelet",price:350,category:"Bracelets",description:"A charming bracelet to make your everyday style special.",image:"https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700",colours:commonColours},
+
+{id:10,name:"Elegant Ring",price:399,category:"Rings",description:"A lovely design for your personal collection.",image:"https://images.unsplash.com/photo-1603561596112-0a132b757442?w=700",colours:commonColours},
+
+{id:11,name:"Mini Hair Claw",price:99,category:"Hair Accessories",description:"A small and useful hair accessory for everyday use.",image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700",colours:commonColours},
+
+{id:12,name:"Classic Necklace",price:480,category:"Jewellery",description:"A timeless necklace to complement your favourite look.",image:"https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=700",colours:commonColours}
+
+];
+
+const params=new URLSearchParams(location.search);
+const productId=Number(params.get("id")||1);
+const product=productsData.find(p=>p.id===productId);
+
+let selectedColour="";
+let quantity=1;
+
+const money=n=>"Rs. "+Number(n).toLocaleString("en-PK");
+
+function showProduct(){
+
+ if(!product){
+  document.querySelector(".product").innerHTML=
+  "<h2>Product not found ♡</h2><a href='shop.html'>Return to Shop</a>";
+  return;
+ }
+
+ document.title=product.name+" | Maryam Elora";
+
+ document.getElementById("name").textContent=product.name;
+ document.getElementById("category").textContent=product.category.toUpperCase();
+ document.getElementById("price").textContent=money(product.price);
+ document.getElementById("description").textContent=product.description;
+
+ // Product gallery
+ const galleryImages=[
+  product.image,
+  "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700",
+  "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700",
+  "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700"
+ ];
+
+ const mainImage=document.getElementById("image");
+ mainImage.src=galleryImages[0];
+
+ const gallery=document.getElementById("gallery");
+
+ galleryImages.forEach((src,index)=>{
+
+  const thumb=document.createElement("img");
+  thumb.src=src;
+  thumb.className="thumb"+(index===0?" active":"");
+  thumb.alt="Product view "+(index+1);
+
+  thumb.onclick=()=>{
+   mainImage.src=src;
+
+   document.querySelectorAll(".thumb").forEach(t=>{
+    t.classList.remove("active");
+   });
+
+   thumb.classList.add("active");
+  };
+
+  gallery.appendChild(thumb);
+
+ });
+
+ // 12 colour options
+ const box=document.getElementById("colours");
+
+ product.colours.forEach((colour,index)=>{
+
+  const btn=document.createElement("button");
+
+  btn.className="colour"+(index===0?" active":"");
+  btn.textContent=colour;
+
+  btn.onclick=()=>{
+
+   selectedColour=colour;
+
+   document.querySelectorAll(".colour").forEach(b=>{
+    b.classList.remove("active");
+   });
+
+   btn.classList.add("active");
+  };
+
+  box.appendChild(btn);
+
+ });
+
+ selectedColour=product.colours[0];
+
+ document.getElementById("reviewLink").href=
+ "reviews.html?product="+product.id;
+
+}
+
+function changeQty(n){
+
+ quantity=Math.max(1,Math.min(20,quantity+n));
+
+ document.getElementById("quantity").textContent=quantity;
+
+}
+
+// Direct order page - NO WHATSAPP
+function orderNow(){
+
+ if(!product)return;
+
+ const params=new URLSearchParams({
+
+  id:product.id,
+  name:product.name,
+  price:product.price,
+  colour:selectedColour,
+  quantity:quantity
+
+ });
+
+ location.href="order.html?"+params.toString();
+
+}
+
+function goReviews(){
+
+ if(!product)return;
+
+ location.href="reviews.html?product="+product.id;
+
+}
+
+showProduct();
+
+</script>
+
+</body>
+</html>
