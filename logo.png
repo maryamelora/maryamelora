@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5ede3">
+<title>Maryam Elora | Welcome</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#f4e7dc,#ead7c8,#f8eee7);
+  color: #493629;
+  font-family: 'DM Sans',sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 14px;
+}
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  background: #fffaf5;
+  padding: 35px 24px;
+  border: 1px solid #dfc6b2;
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(73,54,41,.12);
+}
+
+/* Welcome heading */
+.welcome {
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(31px,8vw,43px);
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 23px;
+  background: linear-gradient(90deg,#604431,#b18469,#604431);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.mini-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #b18a72;
+  margin-bottom: 12px;
+}
+
+/* Logo */
+.logo {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  border: 2px solid #c9a58c;
+  margin: 0 auto 17px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #f3e4d9;
+  box-shadow: 0 5px 18px rgba(130,91,66,.13);
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.logo-fallback {
+  font-family: 'Playfair Display',serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+
+/* Tagline */
+.tagline {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #a47760;
+  margin-bottom: 27px;
+  font-weight: 600;
+}
+
+/* Dream note */
+.note {
+  background: linear-gradient(135deg,#f8eee7,#f3e4d9);
+  border: 1px solid #e2cbbb;
+  border-radius: 16px;
+  padding: 23px 14px;
+  margin-bottom: 22px;
+}
+
+.note .small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #ad8068;
+  margin-bottom: 9px;
+}
+
+.note h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 23px;
+  font-weight: 500;
+  color: #805b48;
+  margin-bottom: 12px;
+}
+
+.note p {
+  font-size: 12px;
+  line-height: 2;
+  color: #735b49;
+}
+
+/* Trust highlights */
+.trust {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 23px 0;
+}
+
+.trust span {
+  background: #f6ece4;
+  border: 1px solid #e5d2c2;
+  padding: 9px 11px;
+  border-radius: 30px;
+  font-size: 9px;
+  letter-spacing: .5px;
+  color: #805b48;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.btn {
+  display: block;
+  text-decoration: none;
+  padding: 14px 12px;
+  border: 1px solid #9b735d;
+  border-radius: 9px;
+  color: #654735;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: .3s ease;
+}
+
+.btn:hover {
+  background: #805b48;
+  color: #fffaf5;
+}
+
+.primary {
+  background: #654735;
+  color: #fffaf5;
+  border-color: #654735;
+}
+
+/* Reviews */
+.reviews {
+  margin-top: 29px;
+  padding: 21px 14px;
+  background: #faf2eb;
+  border: 1px solid #e7d6c8;
+  border-radius: 15px;
+}
+
+.review-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #ad8068;
+  margin-bottom: 8px;
+}
+
+.reviews h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: #654735;
+  margin-bottom: 9px;
+}
+
+.stars {
+  color: #b58b59;
+  font-size: 16px;
+  letter-spacing: 4px;
+  margin-bottom: 9px;
+}
+
+.reviews p {
+  color: #8b705d;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.review-space {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px dashed #d7bda9;
+  border-radius: 10px;
+  color: #a18470;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* Footer */
+footer {
+  margin-top: 27px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #a47760;
+  line-height: 2.2;
+}
+
+footer .brand {
+  font-family: 'Playfair Display',serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #654735;
+}
+
+@media(max-width:380px) {
+  .container { padding: 29px 17px; }
+  .logo { width: 135px; height: 135px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <p class="mini-label">✦ A LITTLE SOMETHING SPECIAL ✦</p>
+
+  <h1 class="welcome">WELCOME, GIRLIESSS!</h1>
+
+  <div class="logo">
+    <img src="logo.png"
+         alt="Maryam Elora Logo"
+         onerror="this.style.display='none';this.parentElement.innerHTML='<div class=&quot;logo-fallback&quot;>MARYAM<br>ELORA</div>';">
+  </div>
+
+  <p class="tagline">
+    Your little corner for pretty things &amp; lovely finds.
+  </p>
+
+  <section class="note">
+    <p class="small">✦ THE STORY BEHIND THE BRAND ✦</p>
+    <h2>A Little Dream of Mine</h2>
+    <p>
+      A little dream, thoughtfully turned into reality.<br>
+      Beautiful finds, lovely quality and prices you'll love.<br>
+      Made with care, chosen just for you.
+    </p>
+  </section>
+
+  <div class="trust">
+    <span>✦ Quality You Can Trust</span>
+    <span>♡ Prices You'll Love</span>
+    <span>✦ Made With Care</span>
+  </div>
+
+  <div class="buttons">
+    <a class="btn" href="https://maryamelora.github.io/maryamelora/">
+      EXPLORE THE COLLECTION
+    </a>
+
+    <a class="btn primary" href="shop.html">
+      SHOP NOW
+    </a>
+  </div>
+
+  <section class="reviews">
+    <p class="review-label">✦ YOUR LOVE MEANS EVERYTHING ✦</p>
+    <h2>Loved by Our Customers</h2>
+    <div class="stars">★★★★★</div>
+    <p>Every little review makes our dream more special.</p>
+
+    <div class="review-space">
+      Customer reviews will appear here ♡
+      <br>
+      Your feedback means everything to us.
+    </div>
+  </section>
+
+  <footer>
+    JEWELLERY · HAIR ACCESSORIES · MORE
+    <br><br>
+    <span class="brand">MARYAM ELORA</span>
+    <br>
+    © ALL RIGHTS RESERVED
+  </footer>
+
+</main>
+
+</body>
+</html>
