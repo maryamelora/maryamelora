@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Love | Maryam Elora</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--cream:#f5f0e8;
+--dark:#29221c;
+--brown:#715b48;
+--muted:#958574;
+--line:#e3d9cc;
+--white:#fff;
+}
+body{
+background:var(--cream);
+color:var(--dark);
+font-family:'DM Sans',sans-serif;
+}
+.topbar{
+background:var(--dark);
+color:white;
+text-align:center;
+padding:11px;
+font-size:10px;
+letter-spacing:3px;
+}
+header{
+padding:22px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid var(--line);
+}
+.logo{
+font:25px 'Playfair Display',serif;
+letter-spacing:3px;
+}
+header a{
+color:var(--dark);
+text-decoration:none;
+font-size:11px;
+}
+.container{
+max-width:850px;
+margin:auto;
+padding:55px 20px;
+}
+.hero{text-align:center;margin-bottom:40px}
+.eyebrow{
+font-size:10px;
+letter-spacing:4px;
+color:var(--brown);
+}
+h1{
+font:clamp(38px,7vw,60px) 'Playfair Display',serif;
+margin:15px 0;
+}
+.subtitle{
+font-size:13px;
+color:var(--muted);
+line-height:1.8;
+}
+.line{
+width:65px;
+height:1px;
+background:var(--brown);
+margin:25px auto;
+}
+.card{
+background:white;
+padding:30px;
+border:1px solid var(--line);
+margin-bottom:25px;
+}
+h2{
+font:27px 'Playfair Display',serif;
+text-align:center;
+margin-bottom:10px;
+}
+.small{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+margin-bottom:25px;
+}
+.options{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+.option{
+border:1px solid var(--line);
+background:#fff;
+padding:16px 10px;
+font:16px 'Playfair Display',serif;
+color:var(--dark);
+cursor:pointer;
+transition:.2s;
+}
+.option:hover,.option.active{
+background:var(--dark);
+color:white;
+border-color:var(--dark);
+}
+.option:last-child{grid-column:1/-1}
+.phrases{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:9px;
+max-height:390px;
+overflow-y:auto;
+padding:3px;
+}
+.phrase{
+border:1px solid var(--line);
+background:#fff;
+padding:11px 9px;
+font-size:12px;
+color:var(--brown);
+cursor:pointer;
+text-align:left;
+}
+.phrase.active{
+background:var(--dark);
+color:white;
+}
+label{
+display:block;
+font-size:12px;
+margin:18px 0 7px;
+}
+input,textarea{
+width:100%;
+padding:14px;
+border:1px solid var(--line);
+background:#fff;
+font:13px 'DM Sans',sans-serif;
+outline:none;
+}
+input:focus,textarea:focus{border-color:var(--brown)}
+textarea{min-height:115px;resize:vertical}
+.submit{
+width:100%;
+background:var(--dark);
+color:white;
+padding:15px;
+border:1px solid var(--dark);
+font-size:11px;
+letter-spacing:2px;
+margin-top:20px;
+cursor:pointer;
+}
+.submit:hover{background:var(--brown)}
+.reviews{display:grid;gap:15px}
+.review{
+background:white;
+border:1px solid var(--line);
+padding:22px;
+}
+.review .stars{color:#a17c45;letter-spacing:3px}
+.review h3{
+font:20px 'Playfair Display',serif;
+margin:10px 0;
+}
+.review p{
+font-size:13px;
+line-height:1.8;
+color:#756a5f;
+}
+.review small{
+display:block;
+color:var(--muted);
+margin-top:12px;
+font-size:10px;
+}
+footer{
+background:var(--dark);
+color:white;
+text-align:center;
+padding:40px 15px;
+}
+footer h2{letter-spacing:3px}
+footer p{
+color:#d0c4b6;
+font-size:11px;
+margin-top:12px;
+}
+@media(max-width:600px){
+header{padding:18px 5%}
+.logo{font-size:20px}
+.container{padding:40px 14px}
+.card{padding:21px 16px}
+.options{gap:9px}
+.option{font-size:14px}
+.phrases{gap:7px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">A LITTLE LUXURY, MADE FOR YOU</div>
+
+<header>
+<div class="logo">MARYAM ELORA</div>
+<a href="index.html">BACK TO SHOP ↗</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<div class="eyebrow">A LITTLE NOTE FROM YOU</div>
+<h1>Customer Love ♡</h1>
+<p class="subtitle">
+Your little words mean the world to us.<br>
+Every experience deserves to be celebrated.
+</p>
+<div class="line"></div>
+</section>
+
+<section class="card">
+<h2>How was your experience?</h2>
+<p class="small">Choose the words that describe your experience.</p>
+
+<div class="options" id="options">
+<button class="option" data-value="Gorgeous ✨">Gorgeous ✨</button>
+<button class="option" data-value="Pretty ♡">Pretty ♡</button>
+<button class="option" data-value="Amazing!">Amazing!</button>
+<button class="option" data-value="Loved It!">Loved It!</button>
+<button class="option" data-value="Not Good, But Not Bad">Not Good, But Not Bad</button>
+</div>
+</section>
+
+<section class="card">
+<h2>A Few Lovely Words</h2>
+<p class="small">Pick any phrases you would like to include.</p>
+<div class="phrases" id="phrases"></div>
+
+<form id="reviewForm">
+<label>Your Name</label>
+<input id="name" maxlength="50" required placeholder="Write your name">
+
+<label>Your Review</label>
+<textarea id="message" maxlength="500" required placeholder="Tell us about your experience..."></textarea>
+
+<button class="submit" type="submit">SUBMIT MY REVIEW ♡</button>
+</form>
+</section>
+
+<section class="card">
+<h2>Customer Reviews</h2>
+<p class="small">Kind words from our lovely customers.</p>
+<div class="reviews" id="reviews">
+<p class="small">Your reviews will appear here.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<h2>MARYAM ELORA</h2>
+<p>JEWELLERY & HAIR ACCESSORIES</p>
+<p>Elegance in Every Detail ♡</p>
+<p>© 2026 MARYAM ELORA</p>
+</footer>
+
+<script>
+const phrases=[
+"Beautiful quality!","Absolutely gorgeous!","So pretty and elegant!",
+"Just perfect!","Loved the finishing!","Amazing experience!",
+"Very beautiful packaging!","Worth it!","Super cute!",
+"Highly recommended!","Lovely collection!","Excellent quality!",
+"Looks even better in person!","My new favourite!",
+"Such a lovely purchase!","Beautifully presented!",
+"Great value for money!","So happy with my order!",
+"Elegant and classy!","Really impressed!",
+"Perfect for everyday wear!","Beautiful details!",
+"Exactly what I wanted!","Wonderful experience!",
+"Lovely customer service!","Very satisfied!",
+"Such a pretty piece!","Neat and beautiful!",
+"Quality is lovely!","Absolutely loved it!",
+"Simply beautiful!","A lovely little purchase!",
+"Great experience overall!","So worth it!",
+"Beautiful design!","Really cute and classy!",
+"Packaging was lovely!","Very nice finishing!",
+"Such a beautiful find!","Elegant collection!",
+"Love the details!","Super lovely!",
+"Perfect little accessory!","Beautifully selected!",
+"Looks so classy!","Really good experience!",
+"Wonderful purchase!","Lovely product!",
+"Exceeded my expectations!","Very charming!",
+"Absolutely stunning!","So graceful!",
+"Adorable design!","Great presentation!",
+"Very pretty packaging!","Such a gem!",
+"Beautiful and delicate!","A must-have!",
+"Love everything about it!","So elegant!",
+"Perfect experience!","Amazing collection!",
+"Beautifully made!","Really lovely!",
+"Definitely recommend!","Very happy!",
+"Such a classy look!","Great quality for the price!",
+"Pretty little details!","My favourite purchase!",
+"Super elegant!","Truly beautiful!",
+"Wonderful quality!","Lovely finishing!",
+"Really impressed with everything!","So delicate!",
+"Beautiful colours!","Very stylish!",
+"Absolutely worth it!","A lovely experience!",
+"Perfect gift idea!","So beautifully packed!",
+"Really nice collection!","Love this purchase!",
+"Charming and elegant!","Very graceful!",
+"Just what I needed!","Beautiful accessories!",
+"Superb experience!","Simply gorgeous!",
+"Really good value!","Lovely details!",
+"Happy with my choice!","A beautiful addition!",
+"Such a sweet purchase!","Highly satisfied!",
+"Elegant in every detail!","Loved the experience!"
+];
+
+let selectedOption="";
+let selectedPhrases=[];
+
+const phraseBox=document.getElementById("phrases");
+
+phrases.forEach((phrase)=>{
+const button=document.createElement("button");
+button.type="button";
+button.className="phrase";
+button.textContent=phrase;
+button.addEventListener("click",()=>{
+button.classList.toggle("active");
+if(selectedPhrases.includes(phrase)){
+selectedPhrases=selectedPhrases.filter(x=>x!==phrase);
+}else{
+selectedPhrases.push(phrase);
+}
+});
+phraseBox.appendChild(button);
+});
+
+document.querySelectorAll(".option").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".option").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+selectedOption=button.dataset.value;
+});
+});
+
+function showReviews(){
+let saved=[];
+try{
+saved=JSON.parse(localStorage.getItem("me_customer_reviews")||"[]");
+if(!Array.isArray(saved))saved=[];
+}catch(e){saved=[];}
+
+const box=document.getElementById("reviews");
+box.innerHTML="";
+
+if(!saved.length){
+box.innerHTML='<p class="small">Be the first to share your experience ♡</p>';
+return;
+}
+
+saved.slice().reverse().forEach(review=>{
+const card=document.createElement("div");
+card.className="review";
+
+const stars=document.createElement("div");
+stars.className="stars";
+stars.textContent="★★★★★";
+
+const heading=document.createElement("h3");
+heading.textContent=review.option;
+
+const message=document.createElement("p");
+message.textContent=review.message;
+
+const author=document.createElement("small");
+author.textContent="— "+review.name+" · "+review.date;
+
+card.append(stars,heading,message,author);
+box.appendChild(card);
+});
+}
+
+document.getElementById("reviewForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+if(!selectedOption){
+alert("Please choose an experience option first.");
+return;
+}
+
+const name=document.getElementById("name").value.trim();
+const message=document.getElementById("message").value.trim();
+
+if(!name||!message)return;
+
+const finalMessage=[
+message,
+selectedPhrases.length?"Highlights: "+selectedPhrases.join(", "):""
+].filter(Boolean).join("\n\n");
+
+let saved=[];
+try{
+saved=JSON.parse(localStorage.getItem("me_customer_reviews")||"[]");
+if(!Array.isArray(saved))saved=[];
+}catch(e){saved=[];}
+
+saved.push({
+name,
+option:selectedOption,
+message:finalMessage,
+date:new Date().toLocaleDateString()
+});
+
+localStorage.setItem("me_customer_reviews",JSON.stringify(saved));
+
+this.reset();
+selectedOption="";
+selectedPhrases=[];
+document.querySelectorAll(".option,.phrase").forEach(b=>b.classList.remove("active"));
+
+showReviews();
+alert("Thank you for sharing your experience with Maryam Elora ♡");
+});
+
+showReviews();
+</script>
+</body>
+</html>
