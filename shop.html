@@ -242,6 +242,21 @@ footer a{color:var(--gold);text-decoration:none}
     <label>Complete Delivery Address</label>
     <textarea id="customerAddress" required maxlength="500" placeholder="House, street, area, city"></textarea>
    </div>
+   <div class="form-group">
+  <label>Your Mobile Number</label>
+  <input
+    type="tel"
+    id="customerPhone"
+    placeholder="03XXXXXXXXX"
+    maxlength="11"
+    minlength="11"
+    inputmode="numeric"
+    autocomplete="tel"
+    pattern="03[0-9]{9}"
+    title="Enter an 11-digit Pakistani mobile number starting with 03"
+    required
+  >
+</div>
    <div class="payment">
     ♡ **Payment Method: Advance Payment Only**<br>
     Your order will be submitted for confirmation. Payment instructions will be provided after your order is reviewed.
