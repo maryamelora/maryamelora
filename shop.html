@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,338 +11,86 @@
 
 <style>
 :root{
- --dark:#211812;
- --brown:#38291f;
- --cream:#faf5ed;
- --beige:#ead9c2;
- --gold:#c6a477;
- --pink:#ead2d0;
- --text:#33251c;
+ --dark:#211812;--brown:#38291f;--cream:#faf5ed;
+ --beige:#ead9c2;--gold:#c6a477;--pink:#ead2d0;--text:#33251c;
 }
 *{box-sizing:border-box}
-body{
- margin:0;
- background:var(--cream);
- color:var(--text);
- font-family:'DM Sans',sans-serif;
-}
-button,input,select{font:inherit}
+body{margin:0;background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.topbar{
- background:var(--dark);
- color:#f8eee0;
- text-align:center;
- padding:10px;
- font-size:12px;
- letter-spacing:1px;
-}
-header{
- background:var(--dark);
- color:white;
- padding:20px 6%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
- flex-wrap:wrap;
-}
-.brand{
- display:flex;
- align-items:center;
- gap:12px;
-}
-.logo{
- width:65px;
- height:65px;
- border:1px solid var(--gold);
- border-radius:50%;
- display:grid;
- place-items:center;
- color:var(--gold);
- font-size:11px;
- text-align:center;
- overflow:hidden;
-}
+.topbar{background:var(--dark);color:#f8eee0;text-align:center;padding:10px;font-size:12px;letter-spacing:1px}
+header{background:var(--dark);color:white;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:65px;height:65px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:cover}
-.brand h1{
- font-family:'Playfair Display',serif;
- font-size:25px;
- margin:0;
- color:#f4dfc1;
-}
+.brand h1{font-family:'Playfair Display',serif;font-size:25px;margin:0;color:#f4dfc1}
 .brand p{font-size:10px;letter-spacing:2px;margin:5px 0 0}
 .nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.nav a,.nav button{
- color:#f6eadb;
- text-decoration:none;
- font-size:13px;
- background:none;
- border:0;
-}
+.nav a,.nav button{color:#f6eadb;text-decoration:none;font-size:13px;background:none;border:0}
 .nav a:hover,.nav button:hover{color:var(--gold)}
-.hero{
- margin:22px;
- border-radius:22px;
- background:linear-gradient(130deg,#332319,#604632);
- color:#fff5e8;
- padding:60px 20px;
- text-align:center;
- position:relative;
- overflow:hidden;
-}
+.hero{margin:22px;border-radius:22px;background:linear-gradient(130deg,#332319,#604632);color:#fff5e8;padding:60px 20px;text-align:center;position:relative;overflow:hidden}
 .hero .sticker{font-size:27px}
-.hero h2{
- font-family:'Playfair Display',serif;
- font-size:clamp(34px,7vw,55px);
- margin:12px 0;
-}
+.hero h2{font-family:'Playfair Display',serif;font-size:clamp(34px,7vw,55px);margin:12px 0}
 .hero p{font-size:14px;line-height:1.8;color:#ead9c2}
-.hero .hero-btn{
- display:inline-block;
- background:var(--beige);
- color:var(--dark);
- padding:13px 26px;
- border-radius:30px;
- text-decoration:none;
- font-weight:700;
- font-size:13px;
- margin-top:14px;
-}
-.decor{
- position:absolute;
- color:#e5c8a1;
- opacity:.7;
- font-size:28px;
-}
-.d1{top:20px;left:7%}
-.d2{right:8%;bottom:22px}
-.d3{right:12%;top:22px}
-.message{
- margin:22px auto;
- max-width:850px;
- text-align:center;
- padding:20px;
- color:#72533b;
- line-height:1.8;
- font-family:'Playfair Display',serif;
- font-size:19px;
-}
-.message small{
- display:block;
- font:12px 'DM Sans',sans-serif;
- color:#97785b;
- margin-top:8px;
-}
-.section{
- padding:30px 6%;
-}
+.hero .hero-btn{display:inline-block;background:var(--beige);color:var(--dark);padding:13px 26px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;margin-top:14px}
+.decor{position:absolute;color:#e5c8a1;opacity:.7;font-size:28px}
+.d1{top:20px;left:7%}.d2{right:8%;bottom:22px}.d3{right:12%;top:22px}
+.message{margin:22px auto;max-width:850px;text-align:center;padding:20px;color:#72533b;line-height:1.8;font-family:'Playfair Display',serif;font-size:19px}
+.message small{display:block;font:12px 'DM Sans',sans-serif;color:#97785b;margin-top:8px}
+.section{padding:30px 6%}
 .section-title{text-align:center;margin-bottom:25px}
-.section-title h2{
- font:600 32px 'Playfair Display',serif;
- margin:0 0 8px;
- color:var(--dark);
-}
+.section-title h2{font:600 32px 'Playfair Display',serif;margin:0 0 8px;color:var(--dark)}
 .section-title p{font-size:12px;color:#92785f}
-.filters{
- display:flex;
- flex-wrap:wrap;
- gap:10px;
- justify-content:center;
- margin:20px 0 25px;
-}
-.filters button{
- border:1px solid #d9c5ac;
- background:transparent;
- color:#654a35;
- padding:9px 17px;
- border-radius:25px;
- font-size:12px;
-}
-.filters button.active,.filters button:hover{
- background:var(--dark);
- color:white;
-}
-.search{
- display:block;
- width:min(400px,100%);
- margin:0 auto 22px;
- padding:13px 17px;
- border:1px solid #dfcfbc;
- background:white;
- border-radius:25px;
- outline:none;
-}
-.products{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:20px;
-}
-.product{
- background:white;
- border-radius:17px;
- overflow:hidden;
- box-shadow:0 5px 20px #38291f0b;
- transition:.25s;
- border:1px solid #f0e7dc;
-}
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 25px}
+.filters button{border:1px solid #d9c5ac;background:transparent;color:#654a35;padding:9px 17px;border-radius:25px;font-size:12px}
+.filters button.active,.filters button:hover{background:var(--dark);color:white}
+.search{display:block;width:min(400px,100%);margin:0 auto 22px;padding:13px 17px;border:1px solid #dfcfbc;background:white;border-radius:25px;outline:none}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
+.product{background:white;border-radius:17px;overflow:hidden;box-shadow:0 5px 20px #38291f0b;transition:.25s;border:1px solid #f0e7dc}
 .product:hover{transform:translateY(-4px)}
-.product img{
- width:100%;
- height:220px;
- object-fit:cover;
- display:block;
- cursor:pointer;
- background:#eee2d4;
-}
+.product img{width:100%;height:220px;object-fit:cover;display:block;cursor:pointer;background:#eee2d4}
 .product-info{padding:15px}
-.product-info small{
- color:#a1815d;
- font-size:10px;
- letter-spacing:1px;
-}
-.product-info h3{
- font:600 18px 'Playfair Display',serif;
- margin:8px 0;
-}
+.product-info small{color:#a1815d;font-size:10px;letter-spacing:1px}
+.product-info h3{font:600 18px 'Playfair Display',serif;margin:8px 0}
 .price{font-weight:700;color:#694a30;font-size:15px}
 .product-actions{display:flex;gap:8px;margin-top:13px}
-.product-actions button{
- flex:1;
- border:0;
- border-radius:22px;
- padding:10px 6px;
- font-size:11px;
- font-weight:700;
-}
+.product-actions button{flex:1;border:0;border-radius:22px;padding:10px 6px;font-size:11px;font-weight:700}
 .details-btn{background:#f0e4d5;color:#4d3525}
 .add-btn{background:var(--dark);color:white}
-.empty{
- grid-column:1/-1;
- text-align:center;
- padding:35px;
- color:#876e57;
-}
-.about{
- background:#eee2d4;
- border-radius:22px;
- padding:35px 22px;
- text-align:center;
- line-height:1.9;
-}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:#876e57}
+.about{background:#eee2d4;border-radius:22px;padding:35px 22px;text-align:center;line-height:1.9}
 .about h2{font:600 30px 'Playfair Display',serif}
 .about p{font-size:13px;max-width:600px;margin:auto;color:#654b38}
-.reviews{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:15px;
-}
-.review{
- background:white;
- border:1px solid #eee2d4;
- padding:22px;
- border-radius:16px;
-}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.review{background:white;border:1px solid #eee2d4;padding:22px;border-radius:16px}
 .review .stars{color:#bd9563;letter-spacing:3px}
 .review p{font-size:13px;line-height:1.8;color:#765d49}
 .review strong{font-size:12px}
-.note{
- background:#38291f;
- color:#f7e9d6;
- padding:30px 15px;
- text-align:center;
- line-height:1.8;
-}
+.note{background:#38291f;color:#f7e9d6;padding:30px 15px;text-align:center;line-height:1.8}
 .note h2{font:27px 'Playfair Display',serif}
 .note p{font-size:13px;color:#e7d4bc}
-footer{
- background:var(--dark);
- color:#e8d5bd;
- text-align:center;
- padding:25px 15px;
- font-size:12px;
- line-height:2;
-}
+footer{background:var(--dark);color:#e8d5bd;text-align:center;padding:25px 15px;font-size:12px;line-height:2}
 footer a{color:var(--gold);text-decoration:none}
-.overlay{
- display:none;
- position:fixed;
- inset:0;
- background:#17100dd9;
- z-index:20;
- align-items:center;
- justify-content:center;
- padding:15px;
-}
+.overlay{display:none;position:fixed;inset:0;background:#17100dd9;z-index:20;align-items:center;justify-content:center;padding:15px}
 .overlay.show{display:flex}
-.modal{
- background:var(--cream);
- border-radius:20px;
- width:min(720px,100%);
- max-height:90vh;
- overflow:auto;
- padding:20px;
- position:relative;
-}
-.close{
- position:absolute;
- top:12px;
- right:14px;
- border:0;
- background:#eee0d0;
- border-radius:50%;
- width:34px;
- height:34px;
- font-size:20px;
-}
-.detail-layout{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:22px;
- padding-top:20px;
-}
-.detail-layout img{
- width:100%;
- height:320px;
- object-fit:cover;
- border-radius:15px;
-}
+.modal{background:var(--cream);border-radius:20px;width:min(720px,100%);max-height:90vh;overflow:auto;padding:20px;position:relative}
+.close{position:absolute;top:12px;right:14px;border:0;background:#eee0d0;border-radius:50%;width:34px;height:34px;font-size:20px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:20px}
+.detail-layout img{width:100%;height:320px;object-fit:cover;border-radius:15px}
 .detail-info{padding:10px 5px}
 .detail-info small{color:#987653}
 .detail-info h2{font:600 27px 'Playfair Display',serif}
 .detail-info p{font-size:13px;line-height:1.8;color:#705843}
 .option-title{font-size:12px;font-weight:700;margin:16px 0 9px}
 .colours{display:flex;gap:9px;flex-wrap:wrap}
-.colour{
- border:1px solid #d7c4ae;
- padding:8px 12px;
- border-radius:20px;
- background:white;
- font-size:11px;
-}
+.colour{border:1px solid #d7c4ae;padding:8px 12px;border-radius:20px;background:white;font-size:11px}
 .colour.selected{background:var(--dark);color:white;border-color:var(--dark)}
 .qty{display:flex;align-items:center;gap:15px}
-.qty button{
- border:0;background:#eadbca;
- width:32px;height:32px;border-radius:50%;font-size:18px;
-}
-.primary{
- width:100%;
- border:0;
- background:var(--dark);
- color:white;
- padding:14px;
- border-radius:25px;
- margin-top:18px;
- font-weight:700;
-}
+.qty button{border:0;background:#eadbca;width:32px;height:32px;border-radius:50%;font-size:18px}
+.primary{width:100%;border:0;background:var(--dark);color:white;padding:14px;border-radius:25px;margin-top:18px;font-weight:700}
+.primary:disabled{opacity:.6;cursor:not-allowed}
 .cart-list{margin-top:15px}
-.cart-item{
- display:flex;
- gap:12px;
- align-items:center;
- border-bottom:1px solid #e7d8c8;
- padding:12px 0;
-}
+.cart-item{display:flex;gap:12px;align-items:center;border-bottom:1px solid #e7d8c8;padding:12px 0}
 .cart-item img{width:65px;height:70px;object-fit:cover;border-radius:10px}
 .cart-item div{flex:1}
 .cart-item h4{margin:0 0 5px;font-size:13px}
@@ -350,34 +99,16 @@ footer a{color:var(--gold);text-decoration:none}
 .total{display:flex;justify-content:space-between;font-weight:700;margin-top:18px}
 .form-group{margin:12px 0}
 .form-group label{display:block;font-size:12px;margin-bottom:6px}
-.form-group input,.form-group textarea{
- width:100%;
- padding:12px;
- border:1px solid #d9c8b6;
- border-radius:10px;
- background:white;
- outline:none;
-}
+.form-group input,.form-group textarea{width:100%;padding:12px;border:1px solid #d9c8b6;border-radius:10px;background:white;outline:none}
 .form-group textarea{min-height:75px;resize:vertical}
-.payment{
- background:#eee2d4;
- padding:13px;
- border-radius:12px;
- font-size:12px;
- line-height:1.8;
-}
+.payment{background:#eee2d4;padding:13px;border-radius:12px;font-size:12px;line-height:1.8}
 @media(max-width:600px){
- header{justify-content:center}
- .nav{justify-content:center}
- .hero{padding:48px 15px}
- .section{padding:25px 4%}
+ header{justify-content:center}.nav{justify-content:center}
+ .hero{padding:48px 15px}.section{padding:25px 4%}
  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .product img{height:165px}
- .product-info{padding:10px}
- .product-info h3{font-size:15px}
- .product-actions{flex-direction:column}
- .detail-layout{grid-template-columns:1fr}
- .detail-layout img{height:260px}
+ .product img{height:165px}.product-info{padding:10px}
+ .product-info h3{font-size:15px}.product-actions{flex-direction:column}
+ .detail-layout{grid-template-columns:1fr}.detail-layout img{height:260px}
 }
 </style>
 </head>
@@ -389,9 +120,7 @@ footer a{color:var(--gold);text-decoration:none}
 <header>
  <div class="brand">
   <div class="logo">
-   <!-- Replace this text with your logo image -->
-   YOUR LOGO ♡
-   <!-- Example: <img src="logo.png" alt="Maryam Elora"> -->
+   <img src="logo.png" alt="Maryam Elora Logo">
   </div>
   <div>
    <h1>Maryam Elora</h1>
@@ -408,11 +137,9 @@ footer a{color:var(--gold);text-decoration:none}
 </header>
 
 <section class="hero">
- <span class="decor d1">✿</span>
- <span class="decor d2">♡</span>
- <span class="decor d3">✧</span>
+ <span class="decor d1">✿</span><span class="decor d2">♡</span><span class="decor d3">✧</span>
  <div class="sticker">🎀 🫶🏻 🛍️</div>
- <h2>Welcome, Gurlies!</h2>
+ <h2>Welcome to Maryam Elora!</h2>
  <p>Your little happy place for pretty jewellery & cute accessories.<br>
  Beautiful finds, lovely prices and lots of love. ♡</p>
  <a href="#shop" class="hero-btn">SHOP NOW ♡</a>
@@ -435,7 +162,6 @@ footer a{color:var(--gold);text-decoration:none}
   <button class="active" onclick="setCategory('All',this)">All Items</button>
   <button onclick="setCategory('Jewellery',this)">Jewellery</button>
   <button onclick="setCategory('Hair Accessories',this)">Hair Accessories</button>
-  <button onclick="setCategory('Bracelets',this)">Bracelets</button>
   <button onclick="setCategory('Rings',this)">Rings</button>
  </div>
 
@@ -461,35 +187,22 @@ footer a{color:var(--gold);text-decoration:none}
   <p>A little space for our lovely customers</p>
  </div>
  <div class="reviews">
-  <div class="review">
-   <div class="stars">★★★★★</div>
-   <p>Your genuine customer review will appear here. ♡</p>
-   <strong>Customer Review</strong>
-  </div>
-  <div class="review">
-   <div class="stars">★★★★★</div>
-   <p>Add another genuine customer experience here. 🎀</p>
-   <strong>Customer Review</strong>
-  </div>
-  <div class="review">
-   <div class="stars">★★★★★</div>
-   <p>Share your lovely customers' feedback here. ✨</p>
-   <strong>Customer Review</strong>
-  </div>
+  <div class="review"><div class="stars">★★★★★</div><p>Your genuine customer review will appear here. ♡</p><strong>Customer Review</strong></div>
+  <div class="review"><div class="stars">★★★★★</div><p>Add another genuine customer experience here. 🎀</p><strong>Customer Review</strong></div>
+  <div class="review"><div class="stars">★★★★★</div><p>Share your lovely customers' feedback here. ✨</p><strong>Customer Review</strong></div>
  </div>
 </section>
 
 <section class="note">
  <div style="font-size:25px">🎀 ♡ ✨</div>
  <h2>Pretty things, happy hearts!</h2>
- <p>Thank you for supporting my little dream.<br>
- Every order means so much to Maryam Elora.</p>
+ <p>Thank you for supporting my little dream.<br>Every order means so much to Maryam Elora.</p>
 </section>
 
 <footer>
  <strong>Maryam Elora ♡</strong><br>
  Jewellery & Hair Accessories<br>
- Instagram: <a href="https://www.instagram.com/maryamelora/" target="_blank">@maryamelora</a><br>
+ Instagram: <a href="https://www.instagram.com/maryamelora/" target="_blank" rel="noopener">@maryamelora</a><br>
  Made with love ✿
 </footer>
 
@@ -520,220 +233,319 @@ footer a{color:var(--gold);text-decoration:none}
   <h2 style="font:28px 'Playfair Display'">Almost Yours! 🎀</h2>
   <p style="font-size:12px;color:#8b7057">Please enter your delivery details.</p>
 
-  <form onsubmit="placeOrder(event)">
+  <form id="checkoutForm" onsubmit="placeOrder(event)">
    <div class="form-group">
     <label>Your Name</label>
-    <input id="customerName" required placeholder="Enter your name">
-   </div>
-   <div class="form-group">
-    <label>WhatsApp Number</label>
-    <input id="customerPhone" type="tel" required placeholder="03XXXXXXXXX">
+    <input id="customerName" required maxlength="70" placeholder="Enter your name">
    </div>
    <div class="form-group">
     <label>Complete Delivery Address</label>
-    <textarea id="customerAddress" required placeholder="House, street, area, city"></textarea>
+    <textarea id="customerAddress" required maxlength="500" placeholder="House, street, area, city"></textarea>
    </div>
    <div class="payment">
     ♡ **Payment Method: Advance Payment Only**<br>
-    Payment instructions and confirmation will be shared through WhatsApp.
+    Your order will be submitted for confirmation. Payment instructions will be provided after your order is reviewed.
    </div>
-   <button class="primary" type="submit">PLACE ORDER ON WHATSAPP ♡</button>
+   <button class="primary" id="placeOrderButton" type="submit">PLACE ORDER ♡</button>
   </form>
  </div>
 </div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import {
+ getFirestore, collection, addDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+/* Your existing Maryam Elora Firebase project */
+const firebaseConfig = {
+ apiKey: "AIzaSyCXqIHrv53zeA5dxxGHEwPovyJ9i_TgcFw",
+ authDomain: "maryam-elora.firebaseapp.com",
+ projectId: "maryam-elora",
+ storageBucket: "maryam-elora.firebasestorage.app",
+ messagingSenderId: "519786858403",
+ appId: "1:519786858403:web:085f30ec1ceb247ae57c16",
+ measurementId: "G-SF4M0QEBN9"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* Actual Maryam Elora products */
 const productsData = [
- {id:1,name:"Golden Heart Earrings",price:350,category:"Jewellery",description:"A cute heart design to add a little sparkle to your everyday look.",image:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700",colours:["Gold","Silver","Rose Gold"]},
- {id:2,name:"Elegant Pendant",price:499,category:"Jewellery",description:"A beautiful pendant for your everyday outfits and special moments.",image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700",colours:["Gold","Silver"]},
- {id:3,name:"Pretty Pearl Bracelet",price:299,category:"Bracelets",description:"A delicate bracelet with a lovely pearl-inspired look.",image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700",colours:["White","Pink","Gold"]},
- {id:4,name:"Cute Daily Ring",price:250,category:"Rings",description:"A simple and pretty ring for your jewellery collection.",image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700",colours:["Gold","Silver","Rose Gold"]},
- {id:5,name:"Classic Hair Clutcher",price:199,category:"Hair Accessories",description:"A lovely hair claw for easy everyday styling.",image:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700",colours:["Brown","Black","Cream","Pink"]},
- {id:6,name:"Pretty Scrunchie",price:120,category:"Hair Accessories",description:"A cute scrunchie to complete your hair look.",image:"https://images.unsplash.com/photo-1590736969955-71cc94901144?w=700",colours:["Pink","Black","Beige"]},
- {id:7,name:"Minimal Earrings",price:299,category:"Jewellery",description:"Simple, elegant and easy to pair with your favourite outfits.",image:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700",colours:["Gold","Silver"]},
- {id:8,name:"Flower Hair Clip",price:150,category:"Hair Accessories",description:"A sweet little flower clip for a cute hairstyle.",image:"https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=700",colours:["Pink","White","Brown"]},
- {id:9,name:"Charming Bracelet",price:350,category:"Bracelets",description:"A charming bracelet to make your everyday style special.",image:"https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700",colours:["Gold","Silver"]},
- {id:10,name:"Elegant Ring",price:399,category:"Rings",description:"A lovely design for your personal collection.",image:"https://images.unsplash.com/photo-1603561596112-0a132b757442?w=700",colours:["Gold","Silver","Rose Gold"]},
- {id:11,name:"Mini Hair Claw",price:99,category:"Hair Accessories",description:"A small and useful hair accessory for everyday use.",image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700",colours:["Brown","Black","Pink"]},
- {id:12,name:"Classic Necklace",price:480,category:"Jewellery",description:"A timeless necklace to complement your favourite look.",image:"https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=700",colours:["Gold","Silver"]}
+ {
+  id:1,name:"Butterfly Elegance Studs",price:250,
+  category:"Jewellery",
+  description:"Beautiful butterfly-inspired studs from our Butterfly Allure collection. Elegant and minimal for everyday style.",
+  image:"IMG_7713.jpeg",
+  colours:["Gold"]
+ },
+ {
+  id:2,name:"White Clutcher",price:150,
+  category:"Hair Accessories",
+  description:"A simple and pretty white hair clutcher for everyday styling.",
+  image:"clutcher-white.webp.jpeg",
+  colours:["White"]
+ },
+ {
+  id:3,name:"Black Clutcher",price:150,
+  category:"Hair Accessories",
+  description:"A classic black hair clutcher that goes beautifully with everyday looks.",
+  image:"clutcher-black.webp.jpeg",
+  colours:["Black"]
+ },
+ {
+  id:4,name:"Rings",price:150,
+  category:"Rings",
+  description:"A lovely ring to add a little elegance to your jewellery collection.",
+  image:"rings.jpeg.jpeg",
+  colours:["Gold"]
+ },
+ {
+  id:5,name:"Tops",price:350,
+  category:"Jewellery",
+  description:"Pretty tops for a simple and elegant look.",
+  image:"tops.webp.jpeg",
+  colours:["Gold"]
+ }
 ];
 
-let category="All";
-let cart=[];
+let category = "All";
+let cart = [];
 
-const money=n=>"Rs. "+Number(n).toLocaleString("en-PK");
+const money = n => "Rs. " + Number(n).toLocaleString("en-PK");
 
 function renderProducts(){
- const query=document.getElementById("search").value.toLowerCase();
- const filtered=productsData.filter(p=>
-  (category==="All"||p.category===category) &&
-  (p.name.toLowerCase().includes(query)||p.category.toLowerCase().includes(query))
+ const query = document.getElementById("search").value.toLowerCase().trim();
+
+ const filtered = productsData.filter(p =>
+  (category === "All" || p.category === category) &&
+  (p.name.toLowerCase().includes(query) ||
+   p.category.toLowerCase().includes(query))
  );
- document.getElementById("products").innerHTML=filtered.length?filtered.map(p=>`
- <article class="product">
-  <img src="${p.image}" alt="${p.name}" onclick="openDetails(${p.id})">
-  <div class="product-info">
-   <small>${p.category.toUpperCase()}</small>
-   <h3>${p.name}</h3>
-   <div class="price">${money(p.price)}</div>
-   <div class="product-actions">
-    <button class="details-btn" onclick="openDetails(${p.id})">View Details</button>
-    <button class="add-btn" onclick="openDetails(${p.id})">♡ Select</button>
+
+ document.getElementById("products").innerHTML = filtered.length
+ ? filtered.map(p => `
+  <article class="product">
+   <img src="${p.image}" alt="${p.name}" onclick="openDetails(${p.id})">
+   <div class="product-info">
+    <small>${p.category.toUpperCase()}</small>
+    <h3>${p.name}</h3>
+    <div class="price">${money(p.price)}</div>
+    <div class="product-actions">
+     <button class="details-btn" onclick="openDetails(${p.id})">View Details</button>
+     <button class="add-btn" onclick="openDetails(${p.id})">♡ Select</button>
+    </div>
    </div>
-  </div>
- </article>`).join(""):`<div class="empty">No products found ♡</div>`;
+  </article>
+ `).join("")
+ : `<div class="empty">No products found ♡</div>`;
 }
 
 function setCategory(value,btn){
- category=value;
- document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ category = value;
+ document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
  btn.classList.add("active");
  renderProducts();
 }
 
-document.getElementById("search").addEventListener("input",renderProducts);
-
 function openDetails(id){
- const p=productsData.find(x=>x.id===id);
- if(!p)return;
- const colours=p.colours.map((c,i)=>`
- <button class="colour ${i===0?'selected':''}" onclick="chooseColour(this)">${c}</button>
+ const p = productsData.find(x => x.id === id);
+ if(!p) return;
+
+ const colours = p.colours.map((c,i) => `
+  <button class="colour ${i===0?'selected':''}" onclick="chooseColour(this)">${c}</button>
  `).join("");
 
- document.getElementById("detailContent").innerHTML=`
- <div class="detail-layout">
-  <img src="${p.image}" alt="${p.name}">
-  <div class="detail-info">
-   <small>${p.category}</small>
-   <h2>${p.name}</h2>
-   <div class="price">${money(p.price)}</div>
-   <p>${p.description}</p>
-   <div class="option-title">Choose your colour ♡</div>
-   <div class="colours">${colours}</div>
-   <div class="option-title">Quantity</div>
-   <div class="qty">
-    <button onclick="changeDetailQty(-1)">−</button>
-    <strong id="detailQty">1</strong>
-    <button onclick="changeDetailQty(1)">+</button>
+ document.getElementById("detailContent").innerHTML = `
+  <div class="detail-layout">
+   <img src="${p.image}" alt="${p.name}">
+   <div class="detail-info">
+    <small>${p.category}</small>
+    <h2>${p.name}</h2>
+    <div class="price">${money(p.price)}</div>
+    <p>${p.description}</p>
+    <div class="option-title">Choose your colour ♡</div>
+    <div class="colours">${colours}</div>
+    <div class="option-title">Quantity</div>
+    <div class="qty">
+     <button onclick="changeDetailQty(-1)">−</button>
+     <strong id="detailQty">1</strong>
+     <button onclick="changeDetailQty(1)">+</button>
+    </div>
+    <button class="primary" onclick="addToCart(${p.id})">ADD TO BAG ♡</button>
+    <p style="font-size:11px">A little pretty thing, picked with love 🎀</p>
    </div>
-   <button class="primary" onclick="addToCart(${p.id})">ADD TO BAG ♡</button>
-   <p style="font-size:11px">A little pretty thing, picked with love 🎀</p>
   </div>
- </div>`;
+ `;
  document.getElementById("detailOverlay").classList.add("show");
 }
 
 function chooseColour(btn){
- btn.parentElement.querySelectorAll(".colour").forEach(b=>b.classList.remove("selected"));
+ btn.parentElement.querySelectorAll(".colour").forEach(b => b.classList.remove("selected"));
  btn.classList.add("selected");
 }
 
 function changeDetailQty(amount){
- const el=document.getElementById("detailQty");
- el.textContent=Math.max(1,Number(el.textContent)+amount);
+ const el = document.getElementById("detailQty");
+ el.textContent = Math.max(1,Number(el.textContent) + amount);
 }
 
 function addToCart(id){
- const p=productsData.find(x=>x.id===id);
- const colourBtn=document.querySelector("#detailContent .colour.selected");
- const colour=colourBtn?colourBtn.textContent:p.colours[0];
- const qty=Number(document.getElementById("detailQty").textContent);
- const existing=cart.find(x=>x.id===id&&x.colour===colour);
- if(existing)existing.qty+=qty;
+ const p = productsData.find(x => x.id === id);
+ if(!p) return;
+
+ const colourBtn = document.querySelector("#detailContent .colour.selected");
+ const colour = colourBtn ? colourBtn.textContent : p.colours[0];
+ const qty = Number(document.getElementById("detailQty").textContent);
+ const existing = cart.find(x => x.id === id && x.colour === colour);
+
+ if(existing) existing.qty += qty;
  else cart.push({...p,colour,qty});
+
  updateCart();
  closeModal("detailOverlay");
  alert("Added to your bag! ♡");
 }
 
 function updateCart(){
- document.getElementById("cartCount").textContent=cart.reduce((s,p)=>s+p.qty,0);
- document.getElementById("cartTotal").textContent=money(cart.reduce((s,p)=>s+p.price*p.qty,0));
- document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`
- <div class="cart-item">
-  <img src="${p.image}" alt="${p.name}">
-  <div>
-   <h4>${p.name}</h4>
-   <p>Colour: ${p.colour}<br>${money(p.price)} × ${p.qty}</p>
-   <p>
-    <button onclick="changeCartQty(${i},-1)">−</button>
-    <strong>${p.qty}</strong>
-    <button onclick="changeCartQty(${i},1)">+</button>
-   </p>
+ document.getElementById("cartCount").textContent =
+  cart.reduce((s,p) => s + p.qty,0);
+
+ document.getElementById("cartTotal").textContent =
+  money(cart.reduce((s,p) => s + p.price*p.qty,0));
+
+ document.getElementById("cartItems").innerHTML = cart.length
+ ? cart.map((p,i) => `
+  <div class="cart-item">
+   <img src="${p.image}" alt="${p.name}">
+   <div>
+    <h4>${p.name}</h4>
+    <p>Colour: ${p.colour}<br>${money(p.price)} × ${p.qty}</p>
+    <p>
+     <button onclick="changeCartQty(${i},-1)">−</button>
+     <strong>${p.qty}</strong>
+     <button onclick="changeCartQty(${i},1)">+</button>
+    </p>
+   </div>
+   <button onclick="removeItem(${i})">Remove</button>
   </div>
-  <button onclick="removeItem(${i})">Remove</button>
- </div>`).join(""):`<div class="empty">Your bag is waiting for pretty things! ♡ 🛍️</div>`;
+ `).join("")
+ : `<div class="empty">Your bag is waiting for pretty things! ♡ 🛍️</div>`;
 }
 
 function changeCartQty(i,n){
- cart[i].qty+=n;
- if(cart[i].qty<=0)cart.splice(i,1);
+ if(!cart[i]) return;
+ cart[i].qty += n;
+ if(cart[i].qty <= 0) cart.splice(i,1);
  updateCart();
 }
-function removeItem(i){cart.splice(i,1);updateCart()}
+
+function removeItem(i){
+ cart.splice(i,1);
+ updateCart();
+}
+
 function openCart(){
  updateCart();
  document.getElementById("cartOverlay").classList.add("show");
 }
+
 function openCheckout(){
- if(!cart.length){alert("Your bag is empty!");return}
+ if(!cart.length){
+  alert("Your bag is empty!");
+  return;
+ }
  closeModal("cartOverlay");
  document.getElementById("checkoutOverlay").classList.add("show");
 }
-function closeModal(id){document.getElementById(id).classList.remove("show")}
-function outsideClose(e,id){if(e.target.id===id)closeModal(id)}
 
-async function placeOrder(e) {
-  e.preventDefault();
+function closeModal(id){
+ document.getElementById(id).classList.remove("show");
+}
 
-  if (!cart.length) {
-    alert("Your bag is empty!");
-    return;
-  }
+function outsideClose(e,id){
+ if(e.target.id === id) closeModal(id);
+}
 
-  const name = document.getElementById("customerName").value.trim();
-  const phone = document.getElementById("customerPhone").value.trim();
-  const address = document.getElementById("customerAddress").value.trim();
+async function placeOrder(e){
+ e.preventDefault();
 
-  const total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+ if(!cart.length){
+  alert("Your bag is empty!");
+  return;
+ }
 
-  const items = cart.map(p => ({
-    productId: p.id,
-    name: p.name,
-    price: p.price,
-    colour: p.colour,
-    quantity: p.qty
-  }));
+ const name = document.getElementById("customerName").value.trim();
+ const address = document.getElementById("customerAddress").value.trim();
+ const button = document.getElementById("placeOrderButton");
 
-  try {
-    await db.collection("orders").add({
-      customerName: name,
-      phone: phone,
-      address: address,
-      items: items,
-      total: total,
-      status: "Pending",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
+ if(!name || !address){
+  alert("Please enter your name and delivery address.");
+  return;
+ }
 
-    alert("Your order has been placed successfully! ♡");
+ const total = cart.reduce((s,p) => s + p.price*p.qty,0);
 
-    cart = [];
-    updateCart();
-    closeModal("checkoutOverlay");
-    e.target.reset();
+ const items = cart.map(p => ({
+  productId:p.id,
+  name:p.name,
+  price:p.price,
+  colour:p.colour,
+  quantity:p.qty
+ }));
 
-  } catch (error) {
-    console.error("Order Error:", error);
-    alert("Order could not be placed. Please try again.");
-  }
- 
-  message+=`${i+1}. ${p.name}\nColour: ${p.colour}\nQuantity: ${p.qty}\nPrice: ${money(p.price*p.qty)}\n\n`;
- });
- message+=`Total: ${money(total)}\n\nPayment: Advance Payment Only\nPlease share advance payment instructions. Thank you! ♡`;
+ button.disabled = true;
+ button.textContent = "PLACING YOUR ORDER...";
+
+ try{
+  await addDoc(collection(db,"orders"),{
+   customerName:name,
+   phone:"",
+   address:address,
+   items:items,
+   total:total,
+   status:"Pending",
+   createdAt:serverTimestamp()
+  });
+
+  alert("Your order has been placed successfully! ♡");
+
+  cart = [];
+  updateCart();
+  closeModal("checkoutOverlay");
+  document.getElementById("checkoutForm").reset();
+
+ }catch(error){
+  console.error("Order Error:",error);
+  alert("Order could not be placed. Please check your internet connection and try again.");
+ }finally{
+  button.disabled = false;
+  button.textContent = "PLACE ORDER ♡";
+ }
+}
+
+/* Make functions available to the existing HTML buttons */
+window.renderProducts = renderProducts;
+window.setCategory = setCategory;
+window.openDetails = openDetails;
+window.chooseColour = chooseColour;
+window.changeDetailQty = changeDetailQty;
+window.addToCart = addToCart;
+window.updateCart = updateCart;
+window.changeCartQty = changeCartQty;
+window.removeItem = removeItem;
+window.openCart = openCart;
+window.openCheckout = openCheckout;
+window.closeModal = closeModal;
+window.outsideClose = outsideClose;
+window.placeOrder = placeOrder;
+
+document.getElementById("search").addEventListener("input",renderProducts);
 
 renderProducts();
 updateCart();
 </script>
+
 </body>
 </html>
