@@ -81,6 +81,10 @@ input {
   outline: none;
 }
 
+input:focus {
+  border-color: #b58a55;
+}
+
 button {
   width: 100%;
   padding: 15px;
@@ -147,6 +151,12 @@ footer {
   color: #8a7668;
   font-size: 13px;
 }
+
+@media (max-width: 600px) {
+  .container {
+    margin: 30px 15px;
+  }
+}
 </style>
 </head>
 
@@ -159,6 +169,7 @@ footer {
 </header>
 
 <main class="container">
+
   <h2>Track Your Order</h2>
 
   <p class="intro">
@@ -184,12 +195,17 @@ footer {
     autocomplete="off"
   >
 
-  <button id="trackBtn" type="button">CHECK MY ORDER</button>
+  <button id="trackBtn" type="button">
+    CHECK MY ORDER
+  </button>
 
   <div id="message" role="status"></div>
   <div id="orders"></div>
 
-  <a href="shop.html" class="back">← Back to Shop</a>
+  <a href="shop.html" class="back">
+    ← Back to Shop
+  </a>
+
 </main>
 
 <footer>
@@ -197,6 +213,7 @@ footer {
 </footer>
 
 <script type="module">
+
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 
@@ -233,6 +250,7 @@ phoneInput.addEventListener("input", () => {
 });
 
 trackBtn.addEventListener("click", async () => {
+
   const phone = phoneInput.value.trim();
   const orderId = orderIdInput.value.trim();
 
@@ -246,7 +264,8 @@ trackBtn.addEventListener("click", async () => {
   }
 
   if (!orderId) {
-    message.textContent = "Please enter your Order ID.";
+    message.textContent =
+      "Please enter your Order ID.";
     return;
   }
 
@@ -254,6 +273,7 @@ trackBtn.addEventListener("click", async () => {
   trackBtn.textContent = "CHECKING...";
 
   try {
+
     const orderRef = doc(db, "orders", orderId);
     const orderSnap = await getDoc(orderRef);
 
@@ -265,7 +285,7 @@ trackBtn.addEventListener("click", async () => {
 
     const order = orderSnap.data();
 
-    if (order.phone !== phone) {
+    if (String(order.phone || "") !== phone) {
       message.textContent =
         "Order ID or mobile number does not match.";
       return;
@@ -299,24 +319,34 @@ trackBtn.addEventListener("click", async () => {
 
     const status = document.createElement("span");
     status.className = "status";
-    status.textContent = "Order Status: " +
-      (order.status || "Pending");
+    status.textContent =
+      "Order Status: " + (order.status || "Pending");
 
     card.appendChild(status);
     ordersDiv.appendChild(card);
 
-    message.textContent = "Your order details are below.";
+    message.textContent =
+      "Your order details are shown below.";
 
   } catch (error) {
+
     console.error("Order tracking error:", error);
 
-    message.textContent =
-      "Unable to check order. Firebase permission or connection error.";
+    if (error.code === "permission-denied") {
+      message.textContent =
+        "Order access is not enabled yet. Please try again later.";
+    } else {
+      message.textContent =
+        "Unable to check order. Please try again later.";
+    }
+
   } finally {
     trackBtn.disabled = false;
     trackBtn.textContent = "CHECK MY ORDER";
   }
+
 });
+
 </script>
 
 </body>
