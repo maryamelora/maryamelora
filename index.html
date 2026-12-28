@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,93 +13,187 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
- background:#f8f3eb;color:#30251e;
+ background:#f8f3eb;
+ color:#30251e;
  font-family:'DM Sans',sans-serif;
 }
 nav{
- display:flex;justify-content:space-between;
- align-items:center;padding:18px 7%;
- background:#f8f3eb;position:sticky;top:0;z-index:10;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:18px 7%;
+ background:#f8f3eb;
+ position:sticky;
+ top:0;
+ z-index:10;
  border-bottom:1px solid #e8ded1;
 }
 .logo{
  font-family:'Playfair Display',serif;
- font-size:25px;color:#39291f;text-decoration:none;
+ font-size:25px;
+ color:#39291f;
+ text-decoration:none;
 }
-nav div{display:flex;gap:19px;flex-wrap:wrap}
-nav a{color:#594638;text-decoration:none;font-size:13px}
+nav div{
+ display:flex;
+ gap:19px;
+ flex-wrap:wrap;
+}
+nav a{
+ color:#594638;
+ text-decoration:none;
+ font-size:13px;
+}
+nav a:hover{color:#b58a55}
+
 .hero{
- min-height:620px;padding:80px 20px;
- display:flex;align-items:center;justify-content:center;
+ min-height:620px;
+ padding:80px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
  text-align:center;
  background:linear-gradient(135deg,#eee2d2,#faf6ef,#e9d9c7);
 }
 .hero-content{max-width:680px}
 .eyebrow{
- letter-spacing:4px;font-size:11px;color:#896e58;
+ letter-spacing:4px;
+ font-size:11px;
+ color:#896e58;
  margin-bottom:22px;
 }
 h1{
  font-family:'Playfair Display',serif;
  font-size:clamp(45px,8vw,76px);
- line-height:1.12;font-weight:500;
+ line-height:1.12;
+ font-weight:500;
  color:#39291f;
 }
 .hero p{
- margin:23px auto;max-width:490px;
- color:#796657;line-height:1.9;font-size:14px;
+ margin:23px auto;
+ max-width:490px;
+ color:#796657;
+ line-height:1.9;
+ font-size:14px;
 }
 .btn{
- display:inline-block;text-decoration:none;
- background:#38291f;color:#fff8ef;
- padding:14px 27px;border-radius:3px;
- font-size:12px;letter-spacing:1px;
- margin:7px;transition:.2s;
+ display:inline-block;
+ text-decoration:none;
+ background:#38291f;
+ color:#fff8ef;
+ padding:14px 27px;
+ border-radius:3px;
+ font-size:12px;
+ letter-spacing:1px;
+ margin:7px;
+ transition:.2s;
 }
-.btn:hover{background:#80634b;transform:translateY(-2px)}
-.btn.light{background:transparent;color:#38291f;border:1px solid #8c745f}
-section{padding:75px 8%;text-align:center}
+.btn:hover{
+ background:#80634b;
+ transform:translateY(-2px);
+}
+.btn.light{
+ background:transparent;
+ color:#38291f;
+ border:1px solid #8c745f;
+}
+section{
+ padding:75px 8%;
+ text-align:center;
+}
 .section-title{
  font-family:'Playfair Display',serif;
- font-size:37px;font-weight:500;margin-bottom:15px;
+ font-size:37px;
+ font-weight:500;
+ margin-bottom:15px;
 }
 .subtitle{
- color:#887767;font-size:13px;line-height:1.8;
- max-width:530px;margin:0 auto 30px;
+ color:#887767;
+ font-size:13px;
+ line-height:1.8;
+ max-width:530px;
+ margin:0 auto 30px;
 }
 .cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:17px;max-width:900px;margin:35px auto 0;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:17px;
+ max-width:900px;
+ margin:35px auto 0;
 }
 .card{
- background:#fffaf4;padding:30px 17px;
- border:1px solid #eadfd2;border-radius:5px;
+ background:#fffaf4;
+ padding:30px 17px;
+ border:1px solid #eadfd2;
+ border-radius:5px;
+ transition:.2s;
+}
+.card:hover{
+ transform:translateY(-4px);
+ box-shadow:0 8px 20px rgba(56,41,31,.08);
 }
 .card h3{
  font-family:'Playfair Display',serif;
- font-size:23px;font-weight:500;margin-bottom:12px;
+ font-size:23px;
+ font-weight:500;
+ margin-bottom:12px;
 }
-.card p{font-size:12px;color:#887767;line-height:1.8;margin-bottom:17px}
-.card a{color:#74563e;font-size:12px;text-decoration:none;border-bottom:1px solid #b8a18a;padding-bottom:4px}
+.card p{
+ font-size:12px;
+ color:#887767;
+ line-height:1.8;
+ margin-bottom:17px;
+}
+.card a{
+ color:#74563e;
+ font-size:12px;
+ text-decoration:none;
+ border-bottom:1px solid #b8a18a;
+ padding-bottom:4px;
+}
+.card a:hover{color:#b58a55}
+
 .story{background:#eee5d9}
 .note{
- max-width:650px;margin:auto;color:#766353;
- line-height:2;font-size:14px;
+ max-width:650px;
+ margin:auto;
+ color:#766353;
+ line-height:2;
+ font-size:14px;
 }
 footer{
- background:#30251e;color:#f6eadd;
- text-align:center;padding:35px 15px;
+ background:#30251e;
+ color:#f6eadd;
+ text-align:center;
+ padding:35px 15px;
 }
-footer h2{font-family:'Playfair Display',serif;font-weight:500;margin-bottom:10px}
-footer p{font-size:11px;color:#d1bda8;line-height:2}
-footer a{color:#f3dfc9;text-decoration:none}
+footer h2{
+ font-family:'Playfair Display',serif;
+ font-weight:500;
+ margin-bottom:10px;
+}
+footer p{
+ font-size:11px;
+ color:#d1bda8;
+ line-height:2;
+}
+footer a{
+ color:#f3dfc9;
+ text-decoration:none;
+}
+footer a:hover{color:#d5ad78}
+
 @media(max-width:600px){
- nav{padding:15px 4%;gap:12px}
+ nav{
+  padding:15px 4%;
+  gap:12px;
+ }
  .logo{font-size:21px}
  nav div{gap:10px}
  nav a{font-size:11px}
  .hero{min-height:540px}
  section{padding:60px 6%}
+ .section-title{font-size:31px}
 }
 </style>
 </head>
@@ -113,19 +207,22 @@ footer a{color:#f3dfc9;text-decoration:none}
 <a href="shop.html">Shop</a>
 <a href="product.html">Products</a>
 <a href="reviews.html">Reviews</a>
-<a href="order.html">Orders</a>
+<a href="track-order.html">Orders</a>
 </div>
 </nav>
 
 <header class="hero">
 <div class="hero-content">
 <div class="eyebrow">A LITTLE SPARKLE, A LOT OF LOVE</div>
+
 <h1>WELCOME TO<br>MARYAM ELORA</h1>
+
 <p>
 A little place for pretty things, thoughtful details
 and jewellery that makes every moment feel special.
 Find something that feels just like you. ♡
 </p>
+
 <a class="btn" href="shop.html">EXPLORE COLLECTION</a>
 <a class="btn light" href="reviews.html">CUSTOMER LOVE</a>
 </div>
@@ -133,13 +230,16 @@ Find something that feels just like you. ♡
 
 <section>
 <div class="eyebrow">MADE FOR YOUR LITTLE MOMENTS</div>
+
 <h2 class="section-title">A World of Pretty Things</h2>
+
 <p class="subtitle">
 From everyday favourites to special little details,
 there is always something lovely waiting for you.
 </p>
 
 <div class="cards">
+
 <div class="card">
 <h3>Our Collection</h3>
 <p>Discover jewellery and accessories picked with love.</p>
@@ -160,15 +260,18 @@ there is always something lovely waiting for you.
 
 <div class="card">
 <h3>Your Order</h3>
-<p>Visit the order page for your shopping journey.</p>
-<a href="order.html">Order Page →</a>
+<p>Check your order confirmation and delivery status using your mobile number and Order ID.</p>
+<a href="track-order.html">Track Order →</a>
 </div>
+
 </div>
 </section>
 
 <section class="story" id="story">
 <div class="eyebrow">OUR LITTLE STORY</div>
+
 <h2 class="section-title">More Than Just Accessories</h2>
+
 <p class="note">
 Maryam Elora started with a simple dream:
 to bring beautiful little things into everyday life.
@@ -177,28 +280,35 @@ and every order means something to us.
 <br><br>
 Thank you for being a part of our little journey. ♡
 </p>
+
 <a class="btn" href="shop.html">SHOP WITH LOVE</a>
 </section>
 
 <section>
 <div class="eyebrow">A LITTLE NOTE FROM US</div>
+
 <h2 class="section-title">Your Love Means Everything</h2>
+
 <p class="subtitle">
 Every order, every review and every kind word
 helps our little dream grow. Thank you for choosing Maryam Elora.
 </p>
+
 <a class="btn" href="reviews.html">SEE CUSTOMER REVIEWS</a>
 </section>
 
 <footer>
 <h2>Maryam Elora ♡</h2>
+
 <p>Jewellery & Hair Accessories</p>
 <p>Little details. Beautiful memories.</p>
+
 <p>
 <a href="shop.html">Shop</a> ·
 <a href="reviews.html">Reviews</a> ·
-<a href="order.html">Orders</a>
+<a href="track-order.html">Track Orders</a>
 </p>
+
 <p>© 2026 Maryam Elora. All rights reserved.</p>
 </footer>
 
