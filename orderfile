@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Place Your Order | Maryam Elora</title>
+
+<style>
+:root {
+  --brown: #38251f;
+  --gold: #b58a55;
+  --cream: #faf7f2;
+  --white: #ffffff;
+  --text: #4a3931;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+}
+
+header {
+  background: #fff;
+  padding: 18px 5%;
+  border-bottom: 1px solid #eadfd3;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  color: var(--brown);
+}
+
+.brand p {
+  margin: 5px 0 0;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.container {
+  max-width: 950px;
+  margin: 45px auto;
+  padding: 0 18px;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.heading h2 {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  color: var(--brown);
+  margin-bottom: 10px;
+}
+
+.heading p {
+  color: #88766b;
+  font-size: 14px;
+}
+
+.order-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  padding: 28px;
+  border: 1px solid #eee3d9;
+  border-radius: 12px;
+}
+
+.card h3 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: var(--brown);
+  margin-top: 0;
+  margin-bottom: 22px;
+}
+
+.product-info {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee3d9;
+}
+
+.product-info img {
+  width: 95px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--cream);
+}
+
+.product-info h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.product-info p {
+  margin: 5px 0;
+  color: #88766b;
+  font-size: 13px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 18px;
+  margin-top: 22px;
+  color: var(--brown);
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 17px 0 8px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e4d8cd;
+  border-radius: 7px;
+  background: #fff;
+  outline: none;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--gold);
+}
+
+textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+.payment {
+  margin-top: 22px;
+  padding: 16px;
+  background: #faf4eb;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.payment strong {
+  color: var(--brown);
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  background: var(--brown);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: var(--gold);
+}
+
+.submit-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.message {
+  display: none;
+  padding: 16px;
+  margin-top: 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.success {
+  display: block;
+  background: #edf7ed;
+  color: #245b2a;
+}
+
+.error {
+  display: block;
+  background: #fff0ed;
+  color: #a52b20;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 25px;
+  color: var(--brown);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #927f73;
+  font-size: 12px;
+}
+
+@media(max-width: 700px) {
+  .order-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .heading h2 {
+    font-size: 28px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="maryam-elora-logo.jpeg.jpg" alt="Maryam Elora Logo">
+    <div>
+      <h1>Maryam Elora</h1>
+      <p>JEWELLERY & HAIR ACCESSORIES</p>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="heading">
+    <h2>Almost Yours! 🎀</h2>
+    <p>Please enter your delivery details.</p>
+  </div>
+
+  <div class="order-layout">
+
+    <section class="card">
+      <h3>Your Order</h3>
+
+      <div class="product-info">
+        <img id="productImage" src="logo.png" alt="Product">
+        <div>
+          <h4 id="productName">Loading product...</h4>
+          <p id="productColour"></p>
+          <p id="productQuantity"></p>
+          <p id="productPrice"></p>
+        </div>
+      </div>
+
+      <div class="total">
+        <span>Total</span>
+        <span id="totalPrice">Rs. 0</span>
+      </div>
+
+      <a href="shop.html" class="back">← Continue Shopping</a>
+    </section>
+
+    <section class="card">
+      <h3>Delivery Details</h3>
+
+      <form id="orderForm">
+
+        <label for="customerName">Your Name</label>
+        <input
+          type="text"
+          id="customerName"
+          placeholder="Enter your full name"
+          maxlength="70"
+          required
+        >
+
+        <label for="customerPhone">Phone Number</label>
+        <input
+          type="tel"
+          id="customerPhone"
+          placeholder="03XXXXXXXXX"
+          pattern="03[0-9]{9}"
+          maxlength="11"
+          title="Enter an 11-digit Pakistani mobile number starting with 03"
+          required
+        >
+
+        <label for="customerAddress">Complete Delivery Address</label>
+        <textarea
+          id="customerAddress"
+          placeholder="House number, street, area, city..."
+          maxlength="500"
+          required
+        ></textarea>
+
+        <div class="payment">
+          ♡ <strong>Payment Method: Advance Payment Only</strong><br>
+          Your order will be submitted for confirmation.
+          Payment instructions will be provided after your order is reviewed.
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          PLACE ORDER
+        </button>
+
+        <div id="message" class="message" role="status"></div>
+
+      </form>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 Maryam Elora. All Rights Reserved.
+</footer>
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCXqIHrv53zeA5dxxGHEwPovyJ9i_TgcFw",
+  authDomain: "maryam-elora.firebaseapp.com",
+  projectId: "maryam-elora",
+  storageBucket: "maryam-elora.firebasestorage.app",
+  messagingSenderId: "519786858403",
+  appId: "1:519786858403:web:085f30ec1ceb247ae57c16",
+  measurementId: "G-SF4M0QEBN9"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Official product information
+const products = {
+  "1": {
+    name: "Butterfly Elegance Studs",
+    price: 250,
+    image: "IMG_7713.jpeg",
+    colours: ["Gold"]
+  },
+  "2": {
+    name: "White Clutcher",
+    price: 150,
+    image: "clutcher-white.webp.jpeg",
+    colours: ["White"]
+  },
+  "3": {
+    name: "Black Clutcher",
+    price: 150,
+    image: "clutcher-black.webp.jpeg",
+    colours: ["Black"]
+  },
+  "4": {
+    name: "Rings",
+    price: 150,
+    image: "rings.jpeg.jpeg",
+    colours: ["Gold"]
+  },
+  "5": {
+    name: "Tops",
+    price: 350,
+    image: "tops.webp.jpeg",
+    colours: ["Gold"]
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+
+const productId = params.get("id");
+const product = products[productId];
+
+const quantityInput = Number(params.get("quantity"));
+const quantity = Number.isInteger(quantityInput)
+  ? Math.min(20, Math.max(1, quantityInput))
+  : 1;
+
+const requestedColour = params.get("colour");
+const colour = product && product.colours.includes(requestedColour)
+  ? requestedColour
+  : product?.colours[0];
+
+const form = document.getElementById("orderForm");
+const submitBtn = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+
+if (!product) {
+  document.getElementById("productName").textContent =
+    "Product not found";
+
+  document.getElementById("productImage").style.display = "none";
+  document.getElementById("productPrice").textContent =
+    "Please select a product from our shop.";
+
+  document.getElementById("totalPrice").textContent = "Rs. 0";
+  submitBtn.disabled = true;
+
+} else {
+  document.getElementById("productName").textContent = product.name;
+  document.getElementById("productImage").src = product.image;
+  document.getElementById("productColour").textContent =
+    "Colour: " + colour;
+  document.getElementById("productQuantity").textContent =
+    "Quantity: " + quantity;
+  document.getElementById("productPrice").textContent =
+    "Price: Rs. " + product.price;
+
+  document.getElementById("totalPrice").textContent =
+    "Rs. " + (product.price * quantity);
+}
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (!product) return;
+
+  const customerName =
+    document.getElementById("customerName").value.trim();
+
+  const phone =
+    document.getElementById("customerPhone").value.trim();
+
+  const address =
+    document.getElementById("customerAddress").value.trim();
+
+  if (!customerName || !phone || !address) {
+    showMessage("Please complete all delivery details.", "error");
+    return;
+  }
+
+  if (!/^03[0-9]{9}$/.test(phone)) {
+    showMessage(
+      "Please enter a valid 11-digit Pakistani phone number.",
+      "error"
+    );
+    return;
+  }
+
+  if (address.length < 10) {
+    showMessage("Please enter your complete delivery address.", "error");
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "SUBMITTING ORDER...";
+
+  try {
+    const orderData = {
+      customerName: customerName,
+      phone: phone,
+      address: address,
+
+      items: [{
+        productId: productId,
+        name: product.name,
+        price: product.price,
+        colour: colour,
+        quantity: quantity
+      }],
+
+      total: product.price * quantity,
+      status: "Pending",
+      createdAt: serverTimestamp()
+    };
+
+    const orderRef = await addDoc(
+      collection(db, "orders"),
+      orderData
+    );
+
+    form.reset();
+
+    message.className = "message success";
+    message.innerHTML =
+      "<strong>♡ Order Submitted Successfully!</strong><br>" +
+      "Your Order ID: " + orderRef.id +
+      "<br>Your order is waiting for confirmation.";
+
+    submitBtn.textContent = "ORDER SUBMITTED";
+
+  } catch (error) {
+    console.error("Order submission error:", error);
+
+    showMessage(
+      "Your order could not be submitted. Please try again. " +
+      "If the problem continues, contact the website administrator.",
+      "error"
+    );
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "PLACE ORDER";
+  }
+});
+
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = "message " + type;
+}
+
+</script>
+
+</body>
+</html>
