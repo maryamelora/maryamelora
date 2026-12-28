@@ -683,19 +683,51 @@ function openCheckout(){
 function closeModal(id){document.getElementById(id).classList.remove("show")}
 function outsideClose(e,id){if(e.target.id===id)closeModal(id)}
 
-function placeOrder(e){
- e.preventDefault();
- if(!cart.length){alert("Your bag is empty!");return}
+async function placeOrder(e) {
+  e.preventDefault();
 
- const name=document.getElementById("customerName").value.trim();
- const phone=document.getElementById("customerPhone").value.trim();
- const address=document.getElementById("customerAddress").value.trim();
- const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+  if (!cart.length) {
+    alert("Your bag is empty!");
+    return;
+  }
 
- let message=`Hello Maryam Elora! ♡\nI would like to place an order.\n\n`;
- message+=`Name: ${name}\nWhatsApp: ${phone}\nAddress: ${address}\n\n`;
- message+=`MY ORDER 🎀\n`;
- cart.forEach((p,i)=>{
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+
+  const total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+
+  const items = cart.map(p => ({
+    productId: p.id,
+    name: p.name,
+    price: p.price,
+    colour: p.colour,
+    quantity: p.qty
+  }));
+
+  try {
+    await db.collection("orders").add({
+      customerName: name,
+      phone: phone,
+      address: address,
+      items: items,
+      total: total,
+      status: "Pending",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    alert("Your order has been placed successfully! ♡");
+
+    cart = [];
+    updateCart();
+    closeModal("checkoutOverlay");
+    e.target.reset();
+
+  } catch (error) {
+    console.error("Order Error:", error);
+    alert("Order could not be placed. Please try again.");
+  }
+ 
   message+=`${i+1}. ${p.name}\nColour: ${p.colour}\nQuantity: ${p.qty}\nPrice: ${money(p.price*p.qty)}\n\n`;
  });
  message+=`Total: ${money(total)}\n\nPayment: Advance Payment Only\nPlease share advance payment instructions. Thank you! ♡`;
