@@ -684,10 +684,11 @@ function openCheckout(){
 function closeModal(id){document.getElementById(id).classList.remove("show")}
 function outsideClose(e,id){if(e.target.id===id)closeModal(id)}
 
-async function placeOrder(e){
+
+async function placeOrder(e) {
   e.preventDefault();
 
-  if(!cart.length){
+  if (!cart.length) {
     alert("Your bag is empty!");
     return;
   }
@@ -695,7 +696,8 @@ async function placeOrder(e){
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
   const address = document.getElementById("customerAddress").value.trim();
-  const total = cart.reduce((s,p)=>s+p.price*p.qty,0);
+
+  const total = cart.reduce((s, p) => s + p.price * p.qty, 0);
 
   const items = cart.map(p => ({
     productId: p.id,
@@ -709,7 +711,9 @@ async function placeOrder(e){
 Name: ${name}
 WhatsApp: ${phone}
 Address: ${address}
-Order: ${items.map(p=>p.name+" x "+p.quantity+" ("+p.colour+")").join(", ")}
+
+${items.map(p => p.name + " x " + p.quantity + " (" + p.colour + ")").join("\n")}
+
 Total: ${money(total)}
 Payment: Advance Payment Only`;
 
@@ -732,14 +736,17 @@ Payment: Advance Payment Only`;
     e.target.reset();
 
     window.open(
-      "https://wa.me/923272495232?text="+encodeURIComponent(message),
+      "https://wa.me/923272495232?text=" + encodeURIComponent(message),
       "_blank"
     );
 
-  } catch(error) {
+  } catch (error) {
     console.error(error);
     alert("Order save nahi hua. Please try again.");
   }
+
+renderProducts();
+updateCart();
 
  const name=document.getElementById("customerName").value.trim();
  const phone=document.getElementById("customerPhone").value.trim();
