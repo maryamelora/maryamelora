@@ -620,16 +620,21 @@ if (!/^03\d{9}$/.test(phone)) {
  button.textContent = "PLACING YOUR ORDER...";
 
  try{
-  await addDoc(collection(db,"orders"),{
-   customerName:name,
-   phone:"",
-   address:address,
-   items:items,
-   total:total,
-   status:"Pending",
-   createdAt:serverTimestamp()
-  });
+  const orderRef = await addDoc(collection(db,"orders"),{
+   customerName: name,
+   phone: phone,
+   address: address,
+   items: items,
+   total: total,
+   status: "Pending",
+   createdAt: serverTimestamp()
+});
 
+alert(
+  "Your order has been placed successfully! ♡\n\n" +
+  "Your Order ID:\n" + orderRef.id +
+  "\n\nPlease save this Order ID."
+);
   alert("Your order has been placed successfully! ♡");
 
   cart = [];
