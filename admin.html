@@ -1,174 +1,277 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#38251f">
 <title>Maryam Elora | Admin Panel</title>
 <style>
+:root{--brown:#38251f;--beige:#d8c4a5;--cream:#f3eadc;--black:#171311;--card:#fffaf2;--line:#dfcfb8;--muted:#78685c;--green:#326b49;--red:#9c3d35}
 *{box-sizing:border-box}
-body{margin:0;background:#171411;color:#e8d8bf;font-family:Arial,sans-serif;padding:25px}
-.container{max-width:950px;margin:auto}
-h1{color:#c49a62;text-align:center}
-.card{background:#211a15;padding:25px;border:1px solid #704a2c;border-radius:10px;margin:20px 0}
-input{width:100%;padding:13px;margin:9px 0;background:#171411;color:white;border:1px solid #704a2c}
-button{padding:11px 16px;background:#c49a62;border:0;cursor:pointer;margin:5px;color:#171411;font-weight:bold}
-button.danger{background:#a94442;color:white}
-.order{background:#171411;border:1px solid #704a2c;padding:18px;margin:15px 0;border-radius:8px;overflow-wrap:anywhere}
-small{color:#c49a62}
-.hidden{display:none}
-#message{color:#c49a62}
+body{margin:0;background:var(--cream);color:var(--black);font-family:Georgia,serif}
+header{background:var(--brown);color:var(--beige);padding:24px 18px;text-align:center}
+header h1{font-weight:normal;letter-spacing:2px;margin:0;font-size:30px}
+header p{font-size:10px;letter-spacing:3px;margin:8px 0 0}
+main{max-width:1100px;margin:28px auto;padding:0 16px 50px}
+.panel{background:var(--card);border:1px solid var(--line);padding:24px;margin:18px 0;box-shadow:0 5px 18px #38251f0b}
+h2{font-weight:normal;color:var(--brown);margin:0 0 18px}
+input,select,button{font:inherit}
+input,select{width:100%;padding:12px;border:1px solid var(--line);background:#fff;border-radius:2px;margin:7px 0 14px}
+label{font-size:14px;color:var(--brown)}
+button{border:1px solid var(--brown);background:var(--brown);color:var(--beige);padding:10px 15px;cursor:pointer;margin:4px 4px 4px 0}
+button.secondary{background:transparent;color:var(--brown)}
+button.danger{background:var(--red);border-color:var(--red);color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
+.message{padding:12px;background:#f1e7d8;border-left:3px solid var(--brown);margin:12px 0;line-height:1.5;white-space:pre-wrap}
+.error{border-left-color:var(--red);color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#efe3d2;border:1px solid var(--line);padding:16px;text-align:center}
+.stat strong{display:block;font-size:25px;color:var(--brown);font-weight:normal}
+.stat span{font-size:12px;letter-spacing:1px}
+.toolbar{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:end}
+.order{border:1px solid var(--line);padding:17px;margin:14px 0;background:#fff}
+.order-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.order h3{font-weight:normal;color:var(--brown);margin:0 0 7px}
+.meta{font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.status{display:inline-block;background:#eee2d0;padding:5px 9px;font-size:12px}
+.items{background:#faf5ed;padding:10px 14px;margin:12px 0;font-size:14px;line-height:1.8}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+.empty{text-align:center;padding:28px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr}.panel{padding:17px}header h1{font-size:25px}}
 </style>
 </head>
 <body>
-<div class="container">
-<h1>MARYAM ELORA</h1>
-<h2 style="text-align:center">ADMIN PANEL</h2>
+<header>
+  <h1>Maryam Elora ♡</h1>
+  <p>ADMINISTRATION PANEL</p>
+</header>
 
-<div class="card" id="loginBox">
-<h3>Admin Login</h3>
-<input id="email" type="email" placeholder="Admin Email">
-<input id="password" type="password" placeholder="Password">
-<button onclick="login()">LOGIN</button>
-<p id="message"></p>
-</div>
+<main>
+  <section id="loginPanel" class="panel">
+    <h2>Admin Login</h2>
+    <p class="small">Sign in with the admin email and password created in Firebase Authentication.</p>
+    <form id="loginForm">
+      <label for="email">Admin Email</label>
+      <input id="email" type="email" autocomplete="username" required placeholder="Enter admin email">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+      <button id="loginButton" type="submit">LOGIN</button>
+    </form>
+    <div id="loginMessage" class="message hidden" role="status"></div>
+  </section>
 
-<div class="hidden" id="dashboard">
-<div class="card">
-<h3>Orders Dashboard</h3>
-<button onclick="loadOrders()">REFRESH ORDERS</button>
-<button onclick="logout()">LOGOUT</button>
-<p id="count">Orders: 0</p>
-<div id="orders">Loading...</div>
-</div>
-</div>
-</div>
+  <section id="dashboard" class="hidden">
+    <div class="panel">
+      <div class="order-top">
+        <div><h2 style="margin-bottom:5px">Orders Dashboard</h2><div class="small" id="signedInAs"></div></div>
+        <div><button class="secondary" id="refreshButton">REFRESH ORDERS</button><button class="danger" id="logoutButton">LOGOUT</button></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="totalCount">0</strong><span>TOTAL ORDERS</span></div>
+        <div class="stat"><strong id="pendingCount">0</strong><span>PENDING</span></div>
+        <div class="stat"><strong id="confirmedCount">0</strong><span>CONFIRMED</span></div>
+        <div class="stat"><strong id="deliveredCount">0</strong><span>DELIVERED</span></div>
+      </div>
+      <div id="dashboardMessage" class="message hidden" role="status"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Customer Orders</h2>
+      <div class="toolbar">
+        <div><label for="searchInput">Search orders</label><input id="searchInput" type="search" placeholder="Name, phone, address or order ID"></div>
+        <div><label for="statusFilter">Filter by status</label>
+          <select id="statusFilter">
+            <option value="All">All statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Delivered">Delivered</option>
+          </select>
+        </div>
+      </div>
+      <div id="ordersList"><div class="empty">Please wait…</div></div>
+    </div>
+  </section>
+</main>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-import {
- getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-import {
- getFirestore, collection, getDocs, doc, updateDoc, deleteDoc,
- query, orderBy
-} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocs, doc, updateDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyCXqIHrv53zeA5dxxGHEwPovyJ9i_TgcFw",
- authDomain: "maryam-elora.firebaseapp.com",
- projectId: "maryam-elora",
- storageBucket: "maryam-elora.firebasestorage.app",
- messagingSenderId: "519786858403",
- appId: "1:519786858403:web:085f30ec1ceb247ae57c16",
- measurementId: "G-SF4M0QEBN9"
+  apiKey: "AIzaSyCXqIHrv53zeA5dxxGHEwPovyJ9i_TgcFw",
+  authDomain: "maryam-elora.firebaseapp.com",
+  projectId: "maryam-elora",
+  storageBucket: "maryam-elora.firebasestorage.app",
+  messagingSenderId: "519786858403",
+  appId: "1:519786858403:web:085f30ec1ceb247ae57c16",
+  measurementId: "G-SF4M0QEBN9"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-const $=id=>document.getElementById(id);
-const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK");
+const $ = (id) => document.getElementById(id);
+let allOrders = [];
 
-window.login=async()=>{
- try{
-  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
-  $("message").textContent="";
- }catch(e){
-  $("message").textContent="Login failed: "+e.message;
- }
-};
-
-window.logout=()=>signOut(auth);
-
-onAuthStateChanged(auth,user=>{
- if(user){
-  $("loginBox").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  loadOrders();
- }else{
-  $("loginBox").classList.remove("hidden");
-  $("dashboard").classList.add("hidden");
- }
-});
-
-window.loadOrders=async()=>{
- $("orders").textContent="Loading...";
- try{
-  const q=query(collection(db,"orders"),orderBy("createdAt","desc"));
-  const snapshot=await getDocs(q);
-  $("count").textContent="Orders: "+snapshot.size;
-
-  if(snapshot.empty){
-   $("orders").textContent="No orders received yet.";
-   return;
-  }
-
-  $("orders").innerHTML="";
-  snapshot.forEach(d=>{
-   const o=d.data();
-   const el=document.createElement("div");
-   el.className="order";
-
-   const heading=document.createElement("h3");
-   heading.textContent="Order #"+d.id;
-   el.append(heading);
-
-   const details=document.createElement("p");
-   details.textContent=
-    "Customer: "+(o.customerName||"")+
-    "\nPhone: "+(o.phone||"")+
-    "\nAddress: "+(o.address||"")+
-    "\nTotal: "+money(o.total)+
-    "\nStatus: "+(o.status||"");
-   details.style.whiteSpace="pre-line";
-   el.append(details);
-
-   const list=document.createElement("p");
-   list.textContent="Items: "+(Array.isArray(o.items)?o.items.map(i=>(i.name||"Item")+" x "+(i.quantity||1)).join(", "):"");
-   el.append(list);
-
-   const confirm=document.createElement("button");
-   confirm.textContent="CONFIRM ORDER";
-   confirm.disabled=o.status==="Confirmed"||o.status==="Delivered";
-   confirm.onclick=()=>changeStatus(d.id,"Confirmed");
-   el.append(confirm);
-
-   const delivered=document.createElement("button");
-   delivered.textContent="MARK DELIVERED";
-   delivered.disabled=o.status==="Delivered";
-   delivered.onclick=()=>changeStatus(d.id,"Delivered");
-   el.append(delivered);
-
-   const remove=document.createElement("button");
-   remove.textContent="DELETE";
-   remove.className="danger";
-   remove.onclick=async()=>{
-    if(confirmDelete()) {
-     await deleteDoc(doc(db,"orders",d.id));
-     loadOrders();
-    }
-   };
-   el.append(remove);
-   $("orders").append(el);
-  });
- }catch(e){
-  $("orders").textContent="Error: "+e.message;
- }
-};
-
-function confirmDelete(){
- return window.confirm("Are you sure you want to delete this order?");
+function showMessage(element, message, isError=false) {
+  element.textContent = message;
+  element.classList.remove("hidden", "error");
+  if (isError) element.classList.add("error");
+}
+function hideMessage(element) {
+  element.textContent = "";
+  element.classList.add("hidden");
+}
+function safeText(value) {
+  return value === undefined || value === null || value === "" ? "Not provided" : String(value);
+}
+function money(value) {
+  const amount = Number(value);
+  return Number.isFinite(amount) ? "Rs. " + amount.toLocaleString("en-PK") : "Rs. 0";
+}
+function dateText(value) {
+  if (!value) return "Date not available";
+  try {
+    const date = typeof value.toDate === "function" ? value.toDate() : new Date(value);
+    return Number.isNaN(date.getTime()) ? "Date not available" : date.toLocaleString();
+  } catch { return "Date not available"; }
+}
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
 }
 
-async function changeStatus(id,status){
- try{
-  await updateDoc(doc(db,"orders",id),{status});
-  loadOrders();
- }catch(e){
-  alert("Update failed: "+e.message);
- }
+$("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  hideMessage($("loginMessage"));
+  $("loginButton").disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+  } catch (error) {
+    showMessage($("loginMessage"), "Login nahi ho saka: " + error.message, true);
+  } finally {
+    $("loginButton").disabled = false;
+  }
+});
+
+$("logoutButton").addEventListener("click", async () => {
+  await signOut(auth);
+});
+$("refreshButton").addEventListener("click", loadOrders);
+$("searchInput").addEventListener("input", renderOrders);
+$("statusFilter").addEventListener("change", renderOrders);
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    $("loginPanel").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    $("signedInAs").textContent = "Signed in: " + user.email;
+    await loadOrders();
+  } else {
+    $("dashboard").classList.add("hidden");
+    $("loginPanel").classList.remove("hidden");
+  }
+});
+
+async function loadOrders() {
+  hideMessage($("dashboardMessage"));
+  $("ordersList").innerHTML = '<div class="empty">Loading orders…</div>';
+  try {
+    const snapshot = await getDocs(query(collection(db, "orders"), orderBy("createdAt", "desc")));
+    allOrders = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+    updateStats();
+    renderOrders();
+  } catch (error) {
+    $("ordersList").innerHTML = '<div class="empty">Orders load nahi ho sake.</div>';
+    showMessage($("dashboardMessage"), "Firestore error: " + error.message + "\nFirebase Firestore Rules aur orders collection check karein.", true);
+  }
+}
+
+function updateStats() {
+  $("totalCount").textContent = allOrders.length;
+  $("pendingCount").textContent = allOrders.filter(o => String(o.status || "Pending").toLowerCase() === "pending").length;
+  $("confirmedCount").textContent = allOrders.filter(o => String(o.status || "").toLowerCase() === "confirmed").length;
+  $("deliveredCount").textContent = allOrders.filter(o => String(o.status || "").toLowerCase() === "delivered").length;
+}
+
+function renderOrders() {
+  const search = $("searchInput").value.trim().toLowerCase();
+  const filter = $("statusFilter").value;
+  const filtered = allOrders.filter(order => {
+    const status = String(order.status || "Pending");
+    const searchable = [
+      order.id, order.customerName, order.name, order.phone, order.address
+    ].join(" ").toLowerCase();
+    return (!search || searchable.includes(search)) && (filter === "All" || status.toLowerCase() === filter.toLowerCase());
+  });
+
+  if (!filtered.length) {
+    $("ordersList").innerHTML = '<div class="empty">No matching orders found.</div>';
+    return;
+  }
+
+  $("ordersList").innerHTML = filtered.map(order => {
+    const customer = order.customerName || order.name || "Customer";
+    const items = Array.isArray(order.items) ? order.items : [];
+    const itemsHTML = items.length
+      ? items.map(item => `<div>${escapeHTML(item.name || item.productName || "Item")} × ${escapeHTML(item.quantity ?? 1)}${item.colour ? " · " + escapeHTML(item.colour) : ""} — ${money((Number(item.price) || 0) * (Number(item.quantity) || 1))}</div>`).join("")
+      : "<div>Item details not available</div>";
+    const status = order.status || "Pending";
+    return `
+      <article class="order">
+        <div class="order-top">
+          <div><h3>Order #${escapeHTML(order.id)}</h3><span class="small">${escapeHTML(dateText(order.createdAt))}</span></div>
+          <span class="status">${escapeHTML(status)}</span>
+        </div>
+        <div class="meta">
+          <strong>Customer:</strong> ${escapeHTML(customer)}<br>
+          <strong>Phone:</strong> ${escapeHTML(safeText(order.phone))}<br>
+          <strong>Address:</strong> ${escapeHTML(safeText(order.address))}<br>
+          <strong>Total:</strong> ${escapeHTML(money(order.total))}
+        </div>
+        <div class="items"><strong>Items</strong>${itemsHTML}</div>
+        <div class="actions">
+          ${status.toLowerCase() !== "confirmed" && status.toLowerCase() !== "delivered" ? `<button data-action="Confirmed" data-id="${escapeHTML(order.id)}">CONFIRM ORDER</button>` : ""}
+          ${status.toLowerCase() !== "delivered" ? `<button data-action="Delivered" data-id="${escapeHTML(order.id)}">MARK DELIVERED</button>` : ""}
+          <button class="danger" data-delete="${escapeHTML(order.id)}">DELETE ORDER</button>
+        </div>
+      </article>`;
+  }).join("");
+
+  $("ordersList").querySelectorAll("[data-action]").forEach(button => {
+    button.addEventListener("click", () => changeStatus(button.dataset.id, button.dataset.action));
+  });
+  $("ordersList").querySelectorAll("[data-delete]").forEach(button => {
+    button.addEventListener("click", () => removeOrder(button.dataset.delete));
+  });
+}
+
+async function changeStatus(id, status) {
+  const label = status === "Confirmed" ? "confirm this order" : "mark this order as delivered";
+  if (!confirm("Are you sure you want to " + label + "?")) return;
+  try {
+    await updateDoc(doc(db, "orders", id), { status });
+    await loadOrders();
+    showMessage($("dashboardMessage"), "Order status updated: " + status);
+  } catch (error) {
+    showMessage($("dashboardMessage"), "Status update nahi hua: " + error.message, true);
+  }
+}
+
+async function removeOrder(id) {
+  if (!confirm("Permanently delete order #" + id + "? This cannot be undone.")) return;
+  try {
+    await deleteDoc(doc(db, "orders", id));
+    await loadOrders();
+    showMessage($("dashboardMessage"), "Order deleted.");
+  } catch (error) {
+    showMessage($("dashboardMessage"), "Order delete nahi hua: " + error.message, true);
+  }
 }
 </script>
 </body>
