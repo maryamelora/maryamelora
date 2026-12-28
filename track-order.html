@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Your Order | Maryam Elora</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #faf7f2;
+  color: #38251f;
+}
+
+header {
+  background: #241712;
+  padding: 20px;
+  text-align: center;
+}
+
+header img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+
+header h1 {
+  color: #d5ad78;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+header p {
+  color: #faf7f2;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
+
+.container {
+  max-width: 600px;
+  margin: 55px auto;
+  padding: 30px 22px;
+  background: white;
+  border: 1px solid #e8d9c7;
+  border-radius: 8px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.intro {
+  text-align: center;
+  color: #76645a;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cdbba8;
+  font-size: 16px;
+  margin-bottom: 18px;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #38251f;
+  color: white;
+  border: none;
+  font-size: 15px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #b58a55;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#message {
+  text-align: center;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.order-card {
+  border: 1px solid #e8d9c7;
+  padding: 18px;
+  margin-top: 20px;
+  border-radius: 6px;
+}
+
+.order-card h3 {
+  margin-bottom: 12px;
+}
+
+.order-card p {
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.status {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #f1e5d5;
+  color: #704a2c;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 25px;
+  color: #704a2c;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8a7668;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="maryam-elora-logo.jpeg.jpg" alt="Maryam Elora Logo">
+  <h1>MARYAM ELORA</h1>
+  <p>JEWELLERY & HAIR ACCESSORIES</p>
+</header>
+
+<main class="container">
+  <h2>Track Your Order</h2>
+
+  <p class="intro">
+    Enter your registered mobile number and Order ID
+    to check your order confirmation and delivery status.
+  </p>
+
+  <label for="phone">Mobile Number</label>
+  <input
+    type="tel"
+    id="phone"
+    placeholder="03XXXXXXXXX"
+    maxlength="11"
+    inputmode="numeric"
+    autocomplete="tel"
+  >
+
+  <label for="orderId">Order ID</label>
+  <input
+    type="text"
+    id="orderId"
+    placeholder="Enter your Order ID"
+    autocomplete="off"
+  >
+
+  <button id="trackBtn" type="button">CHECK MY ORDER</button>
+
+  <div id="message" role="status"></div>
+  <div id="orders"></div>
+
+  <a href="shop.html" class="back">← Back to Shop</a>
+</main>
+
+<footer>
+  © 2026 Maryam Elora. All Rights Reserved.
+</footer>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc
+} from
+"https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCXqIHrv53zeA5dxxGHEwPovyJ9i_TgcFw",
+  authDomain: "maryam-elora.firebaseapp.com",
+  projectId: "maryam-elora",
+  storageBucket: "maryam-elora.firebasestorage.app",
+  messagingSenderId: "519786858403",
+  appId: "1:519786858403:web:085f30ec1ceb247ae57c16",
+  measurementId: "G-SF4M0QEBN9"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const phoneInput = document.getElementById("phone");
+const orderIdInput = document.getElementById("orderId");
+const message = document.getElementById("message");
+const ordersDiv = document.getElementById("orders");
+const trackBtn = document.getElementById("trackBtn");
+
+phoneInput.addEventListener("input", () => {
+  phoneInput.value = phoneInput.value
+    .replace(/\D/g, "")
+    .slice(0, 11);
+});
+
+trackBtn.addEventListener("click", async () => {
+  const phone = phoneInput.value.trim();
+  const orderId = orderIdInput.value.trim();
+
+  message.textContent = "";
+  ordersDiv.replaceChildren();
+
+  if (!/^03\d{9}$/.test(phone)) {
+    message.textContent =
+      "Please enter a valid 11-digit mobile number.";
+    return;
+  }
+
+  if (!orderId) {
+    message.textContent = "Please enter your Order ID.";
+    return;
+  }
+
+  trackBtn.disabled = true;
+  trackBtn.textContent = "CHECKING...";
+
+  try {
+    const orderRef = doc(db, "orders", orderId);
+    const orderSnap = await getDoc(orderRef);
+
+    if (!orderSnap.exists()) {
+      message.textContent =
+        "Order not found. Please check your Order ID.";
+      return;
+    }
+
+    const order = orderSnap.data();
+
+    if (order.phone !== phone) {
+      message.textContent =
+        "Order ID or mobile number does not match.";
+      return;
+    }
+
+    const card = document.createElement("div");
+    card.className = "order-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Order Details";
+    card.appendChild(heading);
+
+    const items = Array.isArray(order.items)
+      ? order.items.map(item =>
+          `${item.name || "Product"} × ${item.quantity || item.qty || 1}`
+        ).join(", ")
+      : "Not available";
+
+    const details = [
+      "Customer: " + (order.customerName || "Customer"),
+      "Items: " + items,
+      "Total: Rs. " + (order.total ?? 0),
+      "Order ID: " + orderId
+    ];
+
+    details.forEach(detail => {
+      const p = document.createElement("p");
+      p.textContent = detail;
+      card.appendChild(p);
+    });
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = "Order Status: " +
+      (order.status || "Pending");
+
+    card.appendChild(status);
+    ordersDiv.appendChild(card);
+
+    message.textContent = "Your order details are below.";
+
+  } catch (error) {
+    console.error("Order tracking error:", error);
+
+    message.textContent =
+      "Unable to check order. Firebase permission or connection error.";
+  } finally {
+    trackBtn.disabled = false;
+    trackBtn.textContent = "CHECK MY ORDER";
+  }
+});
+</script>
+
+</body>
+</html>
