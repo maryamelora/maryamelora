@@ -4,14 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Place Your Order | Maryam Elora</title>
+<title>Checkout | Maryam Elora</title>
 
 <style>
 :root {
   --brown: #38251f;
-  --dark-brown: #241712;
   --gold: #b58a55;
-  --light-gold: #ead8bd;
   --cream: #faf7f2;
   --white: #ffffff;
   --text: #4a3931;
@@ -19,9 +17,7 @@
   --border: #eee3d9;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -31,10 +27,9 @@ body {
 }
 
 header {
-  background: var(--white);
+  background: white;
   padding: 16px 5%;
   border-bottom: 1px solid var(--border);
-  box-shadow: 0 2px 12px rgba(56,37,31,.04);
 }
 
 .brand {
@@ -94,7 +89,7 @@ header {
 }
 
 .card {
-  background: var(--white);
+  background: white;
   padding: 28px;
   border: 1px solid var(--border);
   border-radius: 13px;
@@ -150,7 +145,6 @@ header {
 .colour-dot {
   width: 15px;
   height: 15px;
-  display: inline-block;
   border-radius: 50%;
   border: 1px solid #c9b9a7;
   background: var(--gold);
@@ -174,9 +168,7 @@ header {
   font-weight: bold;
 }
 
-.back:hover {
-  color: var(--gold);
-}
+.back:hover { color: var(--gold); }
 
 label {
   display: block;
@@ -191,12 +183,11 @@ input, textarea {
   padding: 14px;
   border: 1px solid #e4d8cd;
   border-radius: 7px;
-  background: #fff;
+  background: white;
   outline: none;
   font-size: 14px;
   font-family: Arial, sans-serif;
   color: var(--text);
-  transition: border-color .2s, box-shadow .2s;
 }
 
 input:focus, textarea:focus {
@@ -213,6 +204,12 @@ textarea {
   resize: vertical;
 }
 
+.phone-help {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
 .payment {
   margin-top: 23px;
   padding: 17px;
@@ -224,9 +221,7 @@ textarea {
   color: var(--muted);
 }
 
-.payment strong {
-  color: var(--brown);
-}
+.payment strong { color: var(--brown); }
 
 .submit-btn {
   width: 100%;
@@ -240,7 +235,6 @@ textarea {
   font-weight: bold;
   letter-spacing: 1.5px;
   cursor: pointer;
-  transition: .2s;
 }
 
 .submit-btn:hover {
@@ -285,25 +279,15 @@ footer {
 }
 
 @media(max-width: 700px) {
-  .container {
-    margin: 30px auto;
-  }
+  .container { margin: 30px auto; }
 
-  .order-layout {
-    grid-template-columns: 1fr;
-  }
+  .order-layout { grid-template-columns: 1fr; }
 
-  .heading h2 {
-    font-size: 29px;
-  }
+  .heading h2 { font-size: 29px; }
 
-  .card {
-    padding: 22px;
-  }
+  .card { padding: 22px; }
 
-  .brand h1 {
-    font-size: 22px;
-  }
+  .brand h1 { font-size: 22px; }
 }
 </style>
 </head>
@@ -334,12 +318,15 @@ footer {
 
       <div class="product-info">
         <img id="productImage" src="logo.png" alt="Product">
+
         <div>
           <h4 id="productName">Loading product...</h4>
+
           <div class="colour-line">
             <span class="colour-dot" id="colourDot"></span>
             <span id="productColour">Colour: --</span>
           </div>
+
           <p id="productQuantity">Quantity: --</p>
           <p id="productPrice">Price: --</p>
         </div>
@@ -368,18 +355,23 @@ footer {
           required
         >
 
-        <label for="customerPhone">Mobile Number *</label>
+        <label for="customerPhone">Customer Mobile Number *</label>
         <input
           type="tel"
           id="customerPhone"
+          name="phone"
           placeholder="03XXXXXXXXX"
           pattern="03[0-9]{9}"
           maxlength="11"
+          minlength="11"
           inputmode="numeric"
           autocomplete="tel"
           title="Enter an 11-digit Pakistani mobile number starting with 03"
           required
         >
+        <div class="phone-help">
+          Enter your 11-digit mobile number, for example 03001234567.
+        </div>
 
         <label for="customerAddress">Complete Delivery Address *</label>
         <textarea
@@ -425,7 +417,6 @@ import {
 } from
 "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
-
 const firebaseConfig = {
   apiKey: "AIzaSyCXqIHrv53zeA5dxxGHEwPovyJ9i_TgcFw",
   authDomain: "maryam-elora.firebaseapp.com",
@@ -440,118 +431,102 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 
-// Product catalogue
+// All 15 products
 const products = {
-
   "1": {
     name: "Butterfly Elegance Studs",
     price: 350,
     image: "IMG_7713.jpeg",
     colour: "Gold"
   },
-
   "2": {
     name: "White Clutcher",
     price: 150,
     image: "clutcher-white.webp.jpeg",
     colour: "White"
   },
-
   "3": {
     name: "Black Clutcher",
     price: 150,
     image: "clutcher-black.webp.jpeg",
     colour: "Black"
   },
-
   "4": {
     name: "Rings",
     price: 150,
     image: "rings.jpeg.jpeg",
     colour: "Gold"
   },
-
   "5": {
     name: "Golden Heart Earrings",
     price: 350,
     image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700",
     colour: "Gold"
   },
-
   "6": {
     name: "Elegant Pendant",
     price: 499,
     image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700",
     colour: "Gold"
   },
-
   "7": {
     name: "Pretty Pearl Bracelet",
     price: 299,
     image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700",
     colour: "White"
   },
-
   "8": {
     name: "Cute Daily Ring",
     price: 250,
     image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700",
     colour: "Gold"
   },
-
   "9": {
     name: "Classic Hair Clutcher",
     price: 199,
     image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700",
     colour: "Brown"
   },
-
   "10": {
     name: "Pretty Scrunchie",
     price: 120,
     image: "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=700",
     colour: "Pink"
   },
-
   "11": {
     name: "Flower Hair Clip",
     price: 150,
     image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700",
     colour: "Pink"
   },
-
   "12": {
     name: "Charming Bracelet",
     price: 350,
     image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700",
     colour: "Gold"
   },
-
   "13": {
     name: "Elegant Ring",
     price: 399,
     image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700",
     colour: "Gold"
   },
-
   "14": {
     name: "Mini Hair Claw",
     price: 99,
     image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=700",
     colour: "Brown"
   },
-
   "15": {
     name: "Classic Necklace",
     price: 480,
     image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700",
     colour: "Gold"
   }
-
 };
 
 
-// Read product from URL
+// Read selected product from URL
 const params = new URLSearchParams(window.location.search);
 
 const productId = params.get("id");
@@ -559,14 +534,13 @@ const product = products[productId];
 
 const rawQuantity = Number(params.get("quantity"));
 
-const quantity = Number.isInteger(rawQuantity) &&
-  rawQuantity >= 1 &&
-  rawQuantity <= 20
+const quantity =
+  Number.isInteger(rawQuantity) && rawQuantity >= 1 && rawQuantity <= 20
     ? rawQuantity
     : 1;
 
 
-// Elements
+// Page elements
 const form = document.getElementById("orderForm");
 const submitBtn = document.getElementById("submitBtn");
 const message = document.getElementById("message");
@@ -586,7 +560,7 @@ function getColourCode(colour) {
 }
 
 
-// Show selected product
+// Display product
 if (!product) {
 
   document.getElementById("productName").textContent =
@@ -603,14 +577,11 @@ if (!product) {
 
 } else {
 
-  document.getElementById("productName").textContent =
-    product.name;
+  document.getElementById("productName").textContent = product.name;
 
-  document.getElementById("productImage").src =
-    product.image;
+  document.getElementById("productImage").src = product.image;
 
-  document.getElementById("productImage").alt =
-    product.name;
+  document.getElementById("productImage").alt = product.name;
 
   document.getElementById("productColour").textContent =
     "Colour: " + product.colour;
@@ -630,7 +601,13 @@ if (!product) {
 }
 
 
-// Submit order
+// Phone number input: allow digits only
+document.getElementById("customerPhone").addEventListener("input", function() {
+  this.value = this.value.replace(/\D/g, "").slice(0, 11);
+});
+
+
+// Submit order to Firebase
 form.addEventListener("submit", async function(event) {
 
   event.preventDefault();
@@ -679,11 +656,8 @@ form.addEventListener("submit", async function(event) {
   try {
 
     const orderData = {
-
       customerName: customerName,
-
       phone: phone,
-
       address: address,
 
       items: [{
@@ -695,11 +669,8 @@ form.addEventListener("submit", async function(event) {
       }],
 
       total: product.price * quantity,
-
       status: "Pending",
-
       createdAt: serverTimestamp()
-
     };
 
 
@@ -709,24 +680,24 @@ form.addEventListener("submit", async function(event) {
     );
 
 
-    form.reset();
-
     message.className = "message success";
 
     message.textContent =
-      "♡ Order submitted successfully! Your Order ID: " +
+      "Order submitted successfully! Your Order ID: " +
       orderRef.id +
       ". Your order is waiting for confirmation.";
 
+    form.reset();
     submitBtn.textContent = "ORDER SUBMITTED";
 
 
   } catch (error) {
 
-    console.error("Order submission error:", error);
+    console.error("Firebase order error:", error);
 
     showMessage(
-      "Order could not be submitted. Please try again.",
+      "Order could not be submitted. Please try again. Error: " +
+      error.message,
       "error"
     );
 
