@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -684,69 +683,9 @@ function openCheckout(){
 function closeModal(id){document.getElementById(id).classList.remove("show")}
 function outsideClose(e,id){if(e.target.id===id)closeModal(id)}
 
-
-async function placeOrder(e) {
-  e.preventDefault();
-
-  if (!cart.length) {
-    alert("Your bag is empty!");
-    return;
-  }
-
-  const name = document.getElementById("customerName").value.trim();
-  const phone = document.getElementById("customerPhone").value.trim();
-  const address = document.getElementById("customerAddress").value.trim();
-
-  const total = cart.reduce((s, p) => s + p.price * p.qty, 0);
-
-  const items = cart.map(p => ({
-    productId: p.id,
-    name: p.name,
-    price: p.price,
-    colour: p.colour,
-    quantity: p.qty
-  }));
-
-  const message = `Hello Maryam Elora! ♡
-Name: ${name}
-WhatsApp: ${phone}
-Address: ${address}
-
-${items.map(p => p.name + " x " + p.quantity + " (" + p.colour + ")").join("\n")}
-
-Total: ${money(total)}
-Payment: Advance Payment Only`;
-
-  try {
-    await db.collection("orders").add({
-      customerName: name,
-      phone: phone,
-      address: address,
-      items: items,
-      total: total,
-      status: "Pending",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    alert("Order saved successfully! ♡");
-
-    cart = [];
-    updateCart();
-    closeModal("checkoutOverlay");
-    e.target.reset();
-
-    window.open(
-      "https://wa.me/923272495232?text=" + encodeURIComponent(message),
-      "_blank"
-    );
-
-  } catch (error) {
-    console.error(error);
-    alert("Order save nahi hua. Please try again.");
-  }
-
-renderProducts();
-updateCart();
+function placeOrder(e){
+ e.preventDefault();
+ if(!cart.length){alert("Your bag is empty!");return}
 
  const name=document.getElementById("customerName").value.trim();
  const phone=document.getElementById("customerPhone").value.trim();
