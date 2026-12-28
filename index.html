@@ -7,340 +7,200 @@
 <meta name="theme-color" content="#29221c">
 <title>Maryam Elora | Jewellery & Accessories</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
---cream:#f5f0e8;
---dark:#29221c;
---brown:#715b48;
---muted:#958574;
---line:#e3d9cc;
+html{scroll-behavior:smooth}
+body{
+ background:#f8f3eb;color:#30251e;
+ font-family:'DM Sans',sans-serif;
 }
-body{background:var(--cream);color:var(--dark);font-family:'DM Sans',sans-serif}
-.topbar{text-align:center;background:var(--dark);color:white;padding:10px;font-size:10px;letter-spacing:2px}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:var(--cream)}
-.logo{font:26px 'Playfair Display',serif;letter-spacing:3px}
-nav{display:flex;gap:22px}
-nav a{font-size:11px;text-decoration:none;color:var(--dark)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:45px;padding:60px 7%;align-items:center}
-.hero img{width:100%;height:470px;object-fit:cover}
-.eyebrow{font-size:11px;letter-spacing:3px;color:var(--brown)}
-.hero h1{font:clamp(45px,6vw,72px) 'Playfair Display',serif;line-height:1.12;margin:22px 0}
-.hero p{font-size:14px;line-height:2;color:#756a5f}
-.btn{display:inline-block;background:var(--dark);color:white;border:1px solid var(--dark);padding:13px 24px;cursor:pointer;text-decoration:none;font-size:11px;letter-spacing:1px;margin-top:18px}
-.btn:hover{background:var(--brown)}
-.section{padding:70px 7%}
-.heading{text-align:center;margin-bottom:38px}
-.heading h2{font:40px 'Playfair Display',serif;margin:12px 0}
-.heading p{font-size:13px;color:var(--muted)}
-.categories{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:35px}
-.categories button{border:1px solid var(--line);background:transparent;padding:11px 20px;cursor:pointer}
-.categories button.active{background:var(--dark);color:white}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:27px}
-.product{background:#fff;padding-bottom:18px}
-.product img{width:100%;height:290px;object-fit:cover;background:#e9dfd1}
-.product h3{font:21px 'Playfair Display',serif;margin:14px 15px 5px}
-.product .category{font-size:11px;color:var(--muted);margin:0 15px}
-.price{font-size:14px;font-weight:600;margin:10px 15px}
-.stock{font-size:11px;color:var(--brown);margin:0 15px}
-.actions{display:flex;gap:7px;margin:10px 15px}
-.actions button{flex:1;margin:0;padding:11px 5px;font-size:10px}
-.secondary{background:white;color:var(--dark)}
-.story{background:#e9dfd1;display:grid;grid-template-columns:1fr 1fr;gap:45px;padding:65px 8%;align-items:center}
-.story img{width:100%;height:350px;object-fit:cover}
-.story h2{font:40px 'Playfair Display',serif;margin:15px 0}
-.story p{font-size:14px;line-height:2;color:#716254}
-.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.review-card{background:white;padding:25px;border:1px solid var(--line)}
-.stars{color:#a17c45;letter-spacing:4px}
-.review-card p{font:17px 'Playfair Display',serif;line-height:1.8;margin:17px 0}
-.review-card span{font-size:11px;color:var(--muted)}
-.cartbox,.checkout{background:white;max-width:750px;margin:auto;padding:27px}
-.cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
-.cart-item button{border:0;background:none;color:#8b3939;cursor:pointer;padding:5px}
-.checkout{margin-top:25px}
-.checkout h3{font:30px 'Playfair Display',serif;margin-bottom:20px}
-label{font-size:12px}
-input,textarea,select{width:100%;padding:13px;margin:8px 0 16px;border:1px solid var(--line);background:white;font:13px 'DM Sans',sans-serif}
-footer{background:var(--dark);color:white;text-align:center;padding:50px 15px}
-footer h2{font:30px 'Playfair Display',serif;letter-spacing:3px}
-footer p{font-size:12px;color:#d0c4b6;margin-top:12px}
-footer a{color:white;font-size:12px}
-.empty{text-align:center;color:var(--muted);padding:30px}
-@media(max-width:700px){
-header{padding:18px 4%;flex-wrap:wrap;gap:15px}
-.logo{font-size:21px}
-nav{gap:13px;flex-wrap:wrap}
-nav a{font-size:10px}
-.hero{grid-template-columns:1fr;padding:35px 5%;gap:25px}
-.hero img{height:330px}
-.section{padding:50px 5%}
-.products{grid-template-columns:repeat(2,1fr);gap:13px}
-.product img{height:190px}
-.product h3{font-size:17px}
-.story{grid-template-columns:1fr;padding:45px 6%}
-.review-grid{grid-template-columns:1fr}
+nav{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:18px 7%;
+ background:#f8f3eb;position:sticky;top:0;z-index:10;
+ border-bottom:1px solid #e8ded1;
+}
+.logo{
+ font-family:'Playfair Display',serif;
+ font-size:25px;color:#39291f;text-decoration:none;
+}
+nav div{display:flex;gap:19px;flex-wrap:wrap}
+nav a{color:#594638;text-decoration:none;font-size:13px}
+.hero{
+ min-height:620px;padding:80px 20px;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;
+ background:linear-gradient(135deg,#eee2d2,#faf6ef,#e9d9c7);
+}
+.hero-content{max-width:680px}
+.eyebrow{
+ letter-spacing:4px;font-size:11px;color:#896e58;
+ margin-bottom:22px;
+}
+h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(45px,8vw,76px);
+ line-height:1.12;font-weight:500;
+ color:#39291f;
+}
+.hero p{
+ margin:23px auto;max-width:490px;
+ color:#796657;line-height:1.9;font-size:14px;
+}
+.btn{
+ display:inline-block;text-decoration:none;
+ background:#38291f;color:#fff8ef;
+ padding:14px 27px;border-radius:3px;
+ font-size:12px;letter-spacing:1px;
+ margin:7px;transition:.2s;
+}
+.btn:hover{background:#80634b;transform:translateY(-2px)}
+.btn.light{background:transparent;color:#38291f;border:1px solid #8c745f}
+section{padding:75px 8%;text-align:center}
+.section-title{
+ font-family:'Playfair Display',serif;
+ font-size:37px;font-weight:500;margin-bottom:15px;
+}
+.subtitle{
+ color:#887767;font-size:13px;line-height:1.8;
+ max-width:530px;margin:0 auto 30px;
+}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:17px;max-width:900px;margin:35px auto 0;
+}
+.card{
+ background:#fffaf4;padding:30px 17px;
+ border:1px solid #eadfd2;border-radius:5px;
+}
+.card h3{
+ font-family:'Playfair Display',serif;
+ font-size:23px;font-weight:500;margin-bottom:12px;
+}
+.card p{font-size:12px;color:#887767;line-height:1.8;margin-bottom:17px}
+.card a{color:#74563e;font-size:12px;text-decoration:none;border-bottom:1px solid #b8a18a;padding-bottom:4px}
+.story{background:#eee5d9}
+.note{
+ max-width:650px;margin:auto;color:#766353;
+ line-height:2;font-size:14px;
+}
+footer{
+ background:#30251e;color:#f6eadd;
+ text-align:center;padding:35px 15px;
+}
+footer h2{font-family:'Playfair Display',serif;font-weight:500;margin-bottom:10px}
+footer p{font-size:11px;color:#d1bda8;line-height:2}
+footer a{color:#f3dfc9;text-decoration:none}
+@media(max-width:600px){
+ nav{padding:15px 4%;gap:12px}
+ .logo{font-size:21px}
+ nav div{gap:10px}
+ nav a{font-size:11px}
+ .hero{min-height:540px}
+ section{padding:60px 6%}
 }
 </style>
 </head>
 
 <body>
 
-<div class="topbar">A LITTLE LUXURY, MADE FOR YOU</div>
-
-<header>
-<div class="logo">MARYAM ELORA</div>
 <nav>
-<a href="#home">HOME</a>
-<a href="#shop">SHOP</a>
-<a href="#story">OUR STORY</a>
-<a href="#reviews">REVIEWS</a>
-<a href="#cart">BAG (<span id="count">0</span>)</a>
+<a class="logo" href="index.html">Maryam Elora</a>
+<div>
+<a href="index.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="product.html">Products</a>
+<a href="reviews.html">Reviews</a>
+<a href="order.html">Orders</a>
+</div>
 </nav>
+
+<header class="hero">
+<div class="hero-content">
+<div class="eyebrow">A LITTLE SPARKLE, A LOT OF LOVE</div>
+<h1>WELCOME TO<br>MARYAM ELORA</h1>
+<p>
+A little place for pretty things, thoughtful details
+and jewellery that makes every moment feel special.
+Find something that feels just like you. ♡
+</p>
+<a class="btn" href="shop.html">EXPLORE COLLECTION</a>
+<a class="btn light" href="reviews.html">CUSTOMER LOVE</a>
+</div>
 </header>
 
-<section class="hero" id="home">
-<div>
-<div class="eyebrow">THE ART OF ELEGANCE</div>
-<h1>Elegance in Every Detail.</h1>
-<p>Discover thoughtfully selected jewellery and accessories that make every moment special.</p>
-<a href="#shop" class="btn">EXPLORE COLLECTION</a>
-</div>
-<img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=900" alt="Jewellery">
-</section>
+<section>
+<div class="eyebrow">MADE FOR YOUR LITTLE MOMENTS</div>
+<h2 class="section-title">A World of Pretty Things</h2>
+<p class="subtitle">
+From everyday favourites to special little details,
+there is always something lovely waiting for you.
+</p>
 
-<section class="section" id="shop">
-<div class="heading">
-<div class="eyebrow">OUR COLLECTION</div>
-<h2>Find Your Favourite</h2>
-<p>Beautiful pieces, carefully selected for you.</p>
+<div class="cards">
+<div class="card">
+<h3>Our Collection</h3>
+<p>Discover jewellery and accessories picked with love.</p>
+<a href="shop.html">Explore Shop →</a>
 </div>
 
-<div class="categories">
-<button class="active" onclick="filter('All',this)">All</button>
-<button onclick="filter('Earrings',this)">Earrings</button>
-<button onclick="filter('Necklaces',this)">Necklaces</button>
-<button onclick="filter('Rings',this)">Rings</button>
-<button onclick="filter('Bracelets',this)">Bracelets</button>
-<button onclick="filter('Accessories',this)">Accessories</button>
+<div class="card">
+<h3>Find Your Favourite</h3>
+<p>Take a closer look at product details and available colours.</p>
+<a href="product.html">View Products →</a>
 </div>
 
-<div class="products" id="products"></div>
+<div class="card">
+<h3>Customer Love</h3>
+<p>Read lovely words and experiences shared by our customers.</p>
+<a href="reviews.html">Read Reviews →</a>
+</div>
+
+<div class="card">
+<h3>Your Order</h3>
+<p>Visit the order page for your shopping journey.</p>
+<a href="order.html">Order Page →</a>
+</div>
+</div>
 </section>
 
 <section class="story" id="story">
-<img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=800" alt="Jewellery details">
-<div>
-<div class="eyebrow">OUR STORY</div>
-<h2>Beauty Lives in the Details.</h2>
-<p>Welcome to Maryam Elora. We believe every piece has its own beauty. Discover elegant jewellery and hair accessories, selected with care and love.</p>
-<a href="#shop" class="btn">SHOP NOW</a>
-</div>
+<div class="eyebrow">OUR LITTLE STORY</div>
+<h2 class="section-title">More Than Just Accessories</h2>
+<p class="note">
+Maryam Elora started with a simple dream:
+to bring beautiful little things into everyday life.
+Every piece is selected with care, every detail matters,
+and every order means something to us.
+<br><br>
+Thank you for being a part of our little journey. ♡
+</p>
+<a class="btn" href="shop.html">SHOP WITH LOVE</a>
 </section>
 
-<section class="section" id="reviews">
-<div class="heading">
-<div class="eyebrow">KIND WORDS</div>
-<h2>Customer Love</h2>
-<p>Experiences that make us smile.</p>
-</div>
-<div class="review-grid" id="reviewGrid">
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>Thank you for being a part of the Maryam Elora family.</p>
-<span>Maryam Elora</span>
-</div>
-</div>
-</section>
-
-<section class="section" id="cart">
-<div class="heading">
-<div class="eyebrow">YOUR SELECTION</div>
-<h2>Shopping Bag</h2>
-</div>
-
-<div class="cartbox">
-<div id="cartItems" class="empty">Your bag is empty.</div>
-<h3 style="margin-top:20px">Total: Rs. <span id="total">0</span></h3>
-</div>
-
-<div class="checkout" id="checkout">
-<h3>Complete Your Order</h3>
-<form id="orderForm">
-<label>Full Name</label>
-<input id="customerName" required placeholder="Your full name">
-
-<label>Phone Number</label>
-<input id="phone" type="tel" required placeholder="03XXXXXXXXX">
-
-<label>Complete Delivery Address</label>
-<textarea id="address" required placeholder="House, street, area and city"></textarea>
-
-<label>Payment Method</label>
-<select id="payment" required>
-<option value="">Select Payment</option>
-<option value="Cash on Delivery">Cash on Delivery (COD)</option>
-<option value="JazzCash">JazzCash</option>
-<option value="Easypaisa">Easypaisa</option>
-<option value="Bank Transfer">Bank Transfer</option>
-</select>
-
-<button type="submit" class="btn" style="width:100%">PLACE ORDER</button>
-</form>
-</div>
+<section>
+<div class="eyebrow">A LITTLE NOTE FROM US</div>
+<h2 class="section-title">Your Love Means Everything</h2>
+<p class="subtitle">
+Every order, every review and every kind word
+helps our little dream grow. Thank you for choosing Maryam Elora.
+</p>
+<a class="btn" href="reviews.html">SEE CUSTOMER REVIEWS</a>
 </section>
 
 <footer>
-<h2>MARYAM ELORA</h2>
-<p>JEWELLERY & HAIR ACCESSORIES</p>
-<p>Elegance in Every Detail ♡</p>
-<p><a href="https://instagram.com/maryamelora">INSTAGRAM</a></p>
-<p>© 2026 MARYAM ELORA. ALL RIGHTS RESERVED.</p>
+<h2>Maryam Elora ♡</h2>
+<p>Jewellery & Hair Accessories</p>
+<p>Little details. Beautiful memories.</p>
+<p>
+<a href="shop.html">Shop</a> ·
+<a href="reviews.html">Reviews</a> ·
+<a href="order.html">Orders</a>
+</p>
+<p>© 2026 Maryam Elora. All rights reserved.</p>
 </footer>
 
-<script>
-const demoProducts=[
-{id:1,name:"Golden Elegance",category:"Earrings",price:250,stock:10,image:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600"},
-{id:2,name:"Classic Pendant",category:"Necklaces",price:499,stock:8,image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600"},
-{id:3,name:"Minimal Ring",category:"Rings",price:199,stock:12,image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600"},
-{id:4,name:"Pearl Bracelet",category:"Bracelets",price:350,stock:5,image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600"},
-{id:5,name:"Statement Earrings",category:"Earrings",price:299,stock:7,image:"https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=600"},
-{id:6,name:"Cute Accessories",category:"Accessories",price:150,stock:15,image:"https://images.unsplash.com/photo-1630019852942-f89202989a59?w=600"}
-];
-
-let products=[];
-let cart=[];
-
-function loadProducts(){
-try{
-let saved=JSON.parse(localStorage.getItem('me_products')||'null');
-products=Array.isArray(saved)?saved:demoProducts;
-}catch(e){products=demoProducts;}
-}
-
-function render(list){
-const container=document.getElementById('products');
-if(!list.length){
-container.innerHTML='<div class="empty">No products available in this category.</div>';
-return;
-}
-container.innerHTML=list.map(p=>`
-<div class="product">
-<img src="${escapeHTML(p.image||'')}" alt="${escapeHTML(p.name)}">
-<h3>${escapeHTML(p.name)}</h3>
-<div class="category">${escapeHTML(p.category)}</div>
-<div class="price">Rs. ${Number(p.price)}</div>
-<div class="stock">${Number(p.stock)>0?Number(p.stock)+' available':'Out of stock'}</div>
-<div class="actions">
-<button class="btn" ${Number(p.stock)<=0?'disabled':''} onclick="add(${Number(p.id)})">ADD TO BAG</button>
-<button class="btn secondary" ${Number(p.stock)<=0?'disabled':''} onclick="buy(${Number(p.id)})">ORDER NOW</button>
-</div>
-</div>`).join('');
-}
-
-function escapeHTML(value){
-return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function filter(category,button){
-document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-render(category==='All'?products:products.filter(p=>p.category===category));
-}
-
-function add(id){
-const p=products.find(x=>Number(x.id)===id);
-if(!p||Number(p.stock)<=0)return;
-const found=cart.find(x=>x.id===id);
-if(found){
-if(found.qty>=Number(p.stock)){alert('Available stock limit reached.');return;}
-found.qty++;
-}else{
-cart.push({...p,qty:1});
-}
-updateCart();
-}
-
-function buy(id){
-cart=[];
-add(id);
-document.getElementById('checkout').scrollIntoView({behavior:'smooth'});
-}
-
-function removeItem(id){
-cart=cart.filter(p=>p.id!==id);
-updateCart();
-}
-
-function updateCart(){
-const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
-document.getElementById('count').innerText=cart.reduce((s,p)=>s+p.qty,0);
-document.getElementById('total').innerText=total;
-document.getElementById('cartItems').innerHTML=cart.length?
-cart.map(p=>`
-<div class="cart-item">
-<span>${escapeHTML(p.name)} × ${p.qty}</span>
-<span>Rs. ${p.price*p.qty}
-<button onclick="removeItem(${p.id})">REMOVE</button></span>
-</div>`).join(''):
-'<div class="empty">Your bag is empty.</div>';
-}
-
-document.getElementById('orderForm').addEventListener('submit',function(e){
-e.preventDefault();
-
-if(!cart.length){
-alert('Please add a product first.');
-return;
-}
-
-for(const item of cart){
-const current=products.find(p=>Number(p.id)===Number(item.id));
-if(!current||Number(current.stock)<item.qty){
-alert('Some products are no longer available in the selected quantity.');
-return;
-}
-}
-
-const name=document.getElementById('customerName').value.trim();
-const phone=document.getElementById('phone').value.trim();
-const address=document.getElementById('address').value.trim();
-const payment=document.getElementById('payment').value;
-const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
-
-const order={
-id:Date.now(),
-name,phone,address,payment,total,
-status:'Pending',
-date:new Date().toLocaleString(),
-items:cart.map(p=>({
-name:p.name,
-price:p.price,
-qty:p.qty
-}))
-};
-
-let orders=[];
-try{
-orders=JSON.parse(localStorage.getItem('me_orders')||'[]');
-if(!Array.isArray(orders))orders=[];
-}catch(e){orders=[];}
-
-orders.push(order);
-localStorage.setItem('me_orders',JSON.stringify(orders));
-
-alert('Your order has been saved! Order ID: '+order.id+'. Please wait for confirmation.');
-
-cart=[];
-updateCart();
-this.reset();
-});
-
-loadProducts();
-render(products);
-updateCart();
-</script>
 </body>
 </html>
