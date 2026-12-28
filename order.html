@@ -9,10 +9,14 @@
 <style>
 :root {
   --brown: #38251f;
+  --dark-brown: #241712;
   --gold: #b58a55;
+  --light-gold: #ead8bd;
   --cream: #faf7f2;
   --white: #ffffff;
   --text: #4a3931;
+  --muted: #88766b;
+  --border: #eee3d9;
 }
 
 * {
@@ -27,15 +31,16 @@ body {
 }
 
 header {
-  background: #fff;
-  padding: 18px 5%;
-  border-bottom: 1px solid #eadfd3;
+  background: var(--white);
+  padding: 16px 5%;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(56,37,31,.04);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
 }
 
 .brand img {
@@ -59,25 +64,25 @@ header {
 }
 
 .container {
-  max-width: 950px;
+  max-width: 1000px;
   margin: 45px auto;
   padding: 0 18px;
 }
 
 .heading {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 
 .heading h2 {
   font-family: Georgia, serif;
-  font-size: 34px;
+  font-size: 36px;
   color: var(--brown);
-  margin-bottom: 10px;
+  margin: 0 0 10px;
 }
 
 .heading p {
-  color: #88766b;
+  color: var(--muted);
   font-size: 14px;
 }
 
@@ -85,93 +90,138 @@ header {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 25px;
+  align-items: start;
 }
 
 .card {
-  background: white;
+  background: var(--white);
   padding: 28px;
-  border: 1px solid #eee3d9;
-  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  box-shadow: 0 8px 25px rgba(56,37,31,.045);
 }
 
 .card h3 {
   font-family: Georgia, serif;
-  font-size: 22px;
+  font-size: 23px;
   color: var(--brown);
-  margin-top: 0;
-  margin-bottom: 22px;
+  margin: 0 0 23px;
 }
 
 .product-info {
   display: flex;
-  gap: 15px;
+  gap: 17px;
   align-items: center;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #eee3d9;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
 }
 
 .product-info img {
-  width: 95px;
-  height: 100px;
+  width: 110px;
+  height: 115px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 9px;
   background: var(--cream);
+  border: 1px solid var(--border);
 }
 
 .product-info h4 {
-  margin: 0 0 8px;
-  font-size: 16px;
+  margin: 0 0 9px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  color: var(--brown);
 }
 
 .product-info p {
-  margin: 5px 0;
-  color: #88766b;
+  margin: 7px 0;
+  color: var(--muted);
   font-size: 13px;
+}
+
+.colour-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.colour-dot {
+  width: 15px;
+  height: 15px;
+  display: inline-block;
+  border-radius: 50%;
+  border: 1px solid #c9b9a7;
+  background: var(--gold);
 }
 
 .total {
   display: flex;
   justify-content: space-between;
   font-weight: bold;
-  font-size: 18px;
-  margin-top: 22px;
+  font-size: 19px;
+  margin-top: 23px;
   color: var(--brown);
+}
+
+.back {
+  display: inline-block;
+  margin-top: 25px;
+  color: var(--brown);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.back:hover {
+  color: var(--gold);
 }
 
 label {
   display: block;
   font-size: 13px;
   font-weight: bold;
-  margin: 17px 0 8px;
+  margin: 18px 0 8px;
+  color: var(--brown);
 }
 
 input, textarea {
   width: 100%;
-  padding: 13px;
+  padding: 14px;
   border: 1px solid #e4d8cd;
   border-radius: 7px;
   background: #fff;
   outline: none;
   font-size: 14px;
   font-family: Arial, sans-serif;
+  color: var(--text);
+  transition: border-color .2s, box-shadow .2s;
 }
 
 input:focus, textarea:focus {
   border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(181,138,85,.12);
+}
+
+input::placeholder, textarea::placeholder {
+  color: #b3a49a;
 }
 
 textarea {
-  min-height: 105px;
+  min-height: 110px;
   resize: vertical;
 }
 
 .payment {
-  margin-top: 22px;
-  padding: 16px;
+  margin-top: 23px;
+  padding: 17px;
   background: #faf4eb;
-  border-radius: 8px;
+  border: 1px solid #f0e2ce;
+  border-radius: 9px;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.8;
+  color: var(--muted);
 }
 
 .payment strong {
@@ -180,19 +230,22 @@ textarea {
 
 .submit-btn {
   width: 100%;
-  margin-top: 22px;
-  padding: 15px;
+  margin-top: 23px;
+  padding: 16px;
   background: var(--brown);
   color: white;
-  border: none;
+  border: 1px solid var(--brown);
   border-radius: 7px;
   font-size: 14px;
-  letter-spacing: 1px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
   cursor: pointer;
+  transition: .2s;
 }
 
 .submit-btn:hover {
   background: var(--gold);
+  border-color: var(--gold);
 }
 
 .submit-btn:disabled {
@@ -206,47 +259,50 @@ textarea {
   margin-top: 18px;
   border-radius: 8px;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
-.success {
+.message.success {
   display: block;
   background: #edf7ed;
   color: #245b2a;
+  border: 1px solid #cce5cc;
 }
 
-.error {
+.message.error {
   display: block;
   background: #fff0ed;
   color: #a52b20;
-}
-
-.back {
-  display: inline-block;
-  margin-top: 25px;
-  color: var(--brown);
-  text-decoration: none;
-  font-size: 13px;
+  border: 1px solid #f3d0c9;
 }
 
 footer {
   text-align: center;
-  padding: 25px;
+  padding: 27px;
   color: #927f73;
   font-size: 12px;
 }
 
 @media(max-width: 700px) {
+  .container {
+    margin: 30px auto;
+  }
+
   .order-layout {
     grid-template-columns: 1fr;
   }
 
   .heading h2 {
-    font-size: 28px;
+    font-size: 29px;
   }
 
   .card {
     padding: 22px;
+  }
+
+  .brand h1 {
+    font-size: 22px;
   }
 }
 </style>
@@ -267,8 +323,8 @@ footer {
 <main class="container">
 
   <div class="heading">
-    <h2>Almost Yours! 🎀</h2>
-    <p>Please enter your delivery details.</p>
+    <h2>Almost Yours!</h2>
+    <p>Please enter your delivery details to place your order.</p>
   </div>
 
   <div class="order-layout">
@@ -280,9 +336,12 @@ footer {
         <img id="productImage" src="logo.png" alt="Product">
         <div>
           <h4 id="productName">Loading product...</h4>
-          <p id="productColour"></p>
-          <p id="productQuantity"></p>
-          <p id="productPrice"></p>
+          <div class="colour-line">
+            <span class="colour-dot" id="colourDot"></span>
+            <span id="productColour">Colour: --</span>
+          </div>
+          <p id="productQuantity">Quantity: --</p>
+          <p id="productPrice">Price: --</p>
         </div>
       </div>
 
@@ -299,37 +358,41 @@ footer {
 
       <form id="orderForm">
 
-        <label for="customerName">Your Name</label>
+        <label for="customerName">Your Name *</label>
         <input
           type="text"
           id="customerName"
           placeholder="Enter your full name"
           maxlength="70"
+          autocomplete="name"
           required
         >
 
-        <label for="customerPhone">Phone Number</label>
+        <label for="customerPhone">Mobile Number *</label>
         <input
           type="tel"
           id="customerPhone"
           placeholder="03XXXXXXXXX"
           pattern="03[0-9]{9}"
           maxlength="11"
+          inputmode="numeric"
+          autocomplete="tel"
           title="Enter an 11-digit Pakistani mobile number starting with 03"
           required
         >
 
-        <label for="customerAddress">Complete Delivery Address</label>
+        <label for="customerAddress">Complete Delivery Address *</label>
         <textarea
           id="customerAddress"
           placeholder="House number, street, area, city..."
           maxlength="500"
+          autocomplete="street-address"
           required
         ></textarea>
 
         <div class="payment">
           ♡ <strong>Payment Method: Advance Payment Only</strong><br>
-          Your order will be submitted for confirmation.
+          Your order will first be submitted for confirmation.
           Payment instructions will be provided after your order is reviewed.
         </div>
 
@@ -362,6 +425,7 @@ import {
 } from
 "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
+
 const firebaseConfig = {
   apiKey: "AIzaSyCXqIHrv53zeA5dxxGHEwPovyJ9i_TgcFw",
   authDomain: "maryam-elora.firebaseapp.com",
@@ -375,85 +439,200 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// Official product information
+
+// Product catalogue
 const products = {
+
   "1": {
     name: "Butterfly Elegance Studs",
-    price: 250,
+    price: 350,
     image: "IMG_7713.jpeg",
-    colours: ["Gold"]
+    colour: "Gold"
   },
+
   "2": {
     name: "White Clutcher",
     price: 150,
     image: "clutcher-white.webp.jpeg",
-    colours: ["White"]
+    colour: "White"
   },
+
   "3": {
     name: "Black Clutcher",
     price: 150,
     image: "clutcher-black.webp.jpeg",
-    colours: ["Black"]
+    colour: "Black"
   },
+
   "4": {
     name: "Rings",
     price: 150,
     image: "rings.jpeg.jpeg",
-    colours: ["Gold"]
+    colour: "Gold"
   },
+
   "5": {
-    name: "Tops",
+    name: "Golden Heart Earrings",
     price: 350,
-    image: "tops.webp.jpeg",
-    colours: ["Gold"]
+    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700",
+    colour: "Gold"
+  },
+
+  "6": {
+    name: "Elegant Pendant",
+    price: 499,
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700",
+    colour: "Gold"
+  },
+
+  "7": {
+    name: "Pretty Pearl Bracelet",
+    price: 299,
+    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700",
+    colour: "White"
+  },
+
+  "8": {
+    name: "Cute Daily Ring",
+    price: 250,
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700",
+    colour: "Gold"
+  },
+
+  "9": {
+    name: "Classic Hair Clutcher",
+    price: 199,
+    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700",
+    colour: "Brown"
+  },
+
+  "10": {
+    name: "Pretty Scrunchie",
+    price: 120,
+    image: "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=700",
+    colour: "Pink"
+  },
+
+  "11": {
+    name: "Flower Hair Clip",
+    price: 150,
+    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700",
+    colour: "Pink"
+  },
+
+  "12": {
+    name: "Charming Bracelet",
+    price: 350,
+    image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700",
+    colour: "Gold"
+  },
+
+  "13": {
+    name: "Elegant Ring",
+    price: 399,
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700",
+    colour: "Gold"
+  },
+
+  "14": {
+    name: "Mini Hair Claw",
+    price: 99,
+    image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=700",
+    colour: "Brown"
+  },
+
+  "15": {
+    name: "Classic Necklace",
+    price: 480,
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700",
+    colour: "Gold"
   }
+
 };
 
+
+// Read product from URL
 const params = new URLSearchParams(window.location.search);
 
 const productId = params.get("id");
 const product = products[productId];
 
-const quantityInput = Number(params.get("quantity"));
-const quantity = Number.isInteger(quantityInput)
-  ? Math.min(20, Math.max(1, quantityInput))
-  : 1;
+const rawQuantity = Number(params.get("quantity"));
 
-const requestedColour = params.get("colour");
-const colour = product && product.colours.includes(requestedColour)
-  ? requestedColour
-  : product?.colours[0];
+const quantity = Number.isInteger(rawQuantity) &&
+  rawQuantity >= 1 &&
+  rawQuantity <= 20
+    ? rawQuantity
+    : 1;
 
+
+// Elements
 const form = document.getElementById("orderForm");
 const submitBtn = document.getElementById("submitBtn");
 const message = document.getElementById("message");
 
+
+// Colour display
+function getColourCode(colour) {
+  const colours = {
+    Gold: "#c49a45",
+    White: "#f4f0e9",
+    Black: "#292522",
+    Brown: "#795548",
+    Pink: "#e9a8bd"
+  };
+
+  return colours[colour] || "#b58a55";
+}
+
+
+// Show selected product
 if (!product) {
+
   document.getElementById("productName").textContent =
-    "Product not found";
+    "Product Not Found";
 
   document.getElementById("productImage").style.display = "none";
+
   document.getElementById("productPrice").textContent =
     "Please select a product from our shop.";
 
   document.getElementById("totalPrice").textContent = "Rs. 0";
+
   submitBtn.disabled = true;
 
 } else {
-  document.getElementById("productName").textContent = product.name;
-  document.getElementById("productImage").src = product.image;
+
+  document.getElementById("productName").textContent =
+    product.name;
+
+  document.getElementById("productImage").src =
+    product.image;
+
+  document.getElementById("productImage").alt =
+    product.name;
+
   document.getElementById("productColour").textContent =
-    "Colour: " + colour;
+    "Colour: " + product.colour;
+
+  document.getElementById("colourDot").style.backgroundColor =
+    getColourCode(product.colour);
+
   document.getElementById("productQuantity").textContent =
     "Quantity: " + quantity;
+
   document.getElementById("productPrice").textContent =
     "Price: Rs. " + product.price;
 
   document.getElementById("totalPrice").textContent =
     "Rs. " + (product.price * quantity);
+
 }
 
+
+// Submit order
 form.addEventListener("submit", async function(event) {
+
   event.preventDefault();
 
   if (!product) return;
@@ -467,6 +646,7 @@ form.addEventListener("submit", async function(event) {
   const address =
     document.getElementById("customerAddress").value.trim();
 
+
   if (!customerName || !phone || !address) {
     showMessage("Please complete all delivery details.", "error");
     return;
@@ -474,67 +654,89 @@ form.addEventListener("submit", async function(event) {
 
   if (!/^03[0-9]{9}$/.test(phone)) {
     showMessage(
-      "Please enter a valid 11-digit Pakistani phone number.",
+      "Please enter a valid 11-digit Pakistani mobile number.",
       "error"
     );
     return;
   }
 
   if (address.length < 10) {
-    showMessage("Please enter your complete delivery address.", "error");
+    showMessage(
+      "Please enter your complete delivery address.",
+      "error"
+    );
     return;
   }
+
 
   submitBtn.disabled = true;
   submitBtn.textContent = "SUBMITTING ORDER...";
 
+  message.className = "message";
+  message.textContent = "";
+
+
   try {
+
     const orderData = {
+
       customerName: customerName,
+
       phone: phone,
+
       address: address,
 
       items: [{
         productId: productId,
         name: product.name,
         price: product.price,
-        colour: colour,
+        colour: product.colour,
         quantity: quantity
       }],
 
       total: product.price * quantity,
+
       status: "Pending",
+
       createdAt: serverTimestamp()
+
     };
+
 
     const orderRef = await addDoc(
       collection(db, "orders"),
       orderData
     );
 
+
     form.reset();
 
     message.className = "message success";
-    message.innerHTML =
-      "<strong>♡ Order Submitted Successfully!</strong><br>" +
-      "Your Order ID: " + orderRef.id +
-      "<br>Your order is waiting for confirmation.";
+
+    message.textContent =
+      "♡ Order submitted successfully! Your Order ID: " +
+      orderRef.id +
+      ". Your order is waiting for confirmation.";
 
     submitBtn.textContent = "ORDER SUBMITTED";
 
+
   } catch (error) {
+
     console.error("Order submission error:", error);
 
     showMessage(
-      "Your order could not be submitted. Please try again. " +
-      "If the problem continues, contact the website administrator.",
+      "Order could not be submitted. Please try again.",
       "error"
     );
 
     submitBtn.disabled = false;
     submitBtn.textContent = "PLACE ORDER";
+
   }
+
 });
+
 
 function showMessage(text, type) {
   message.textContent = text;
