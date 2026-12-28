@@ -232,6 +232,7 @@ footer a{color:var(--gold);text-decoration:none}
   <button class="close" onclick="closeModal('checkoutOverlay')">×</button>
   <h2 style="font:28px 'Playfair Display'">Almost Yours! 🎀</h2>
   <p style="font-size:12px;color:#8b7057">Please enter your delivery details.</p>
+  <form id="checkoutForm" onsubmit="placeOrder(event)">
 
   <div class="form-group">
   <label>Your Name</label>
