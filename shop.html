@@ -273,41 +273,141 @@ const db = getFirestore(app);
 
 /* Actual Maryam Elora products */
 const productsData = [
- {
-  id:1,name:"Butterfly Elegance Studs",price:250,
-  category:"Jewellery",
-  description:"Beautiful butterfly-inspired studs from our Butterfly Allure collection. Elegant and minimal for everyday style.",
-  image:"IMG_7713.jpeg",
-  colours:["Gold"]
- },
- {
-  id:2,name:"White Clutcher",price:150,
-  category:"Hair Accessories",
-  description:"A simple and pretty white hair clutcher for everyday styling.",
-  image:"clutcher-white.webp.jpeg",
-  colours:["White"]
- },
- {
-  id:3,name:"Black Clutcher",price:150,
-  category:"Hair Accessories",
-  description:"A classic black hair clutcher that goes beautifully with everyday looks.",
-  image:"clutcher-black.webp.jpeg",
-  colours:["Black"]
- },
- {
-  id:4,name:"Rings",price:150,
-  category:"Rings",
-  description:"A lovely ring to add a little elegance to your jewellery collection.",
-  image:"rings.jpeg.jpeg",
-  colours:["Gold"]
- },
- {
-  id:5,name:"Tops",price:350,
-  category:"Jewellery",
-  description:"Pretty tops for a simple and elegant look.",
-  image:"tops.webp.jpeg",
-  colours:["Gold"]
- }
+  {
+    id: 1,
+    name: "Butterfly Elegance Studs",
+    price: 350,
+    category: "Jewellery",
+    description: "Elegant butterfly-inspired gold-tone studs from our Butterfly Allure collection.",
+    image: "IMG_7713.jpeg",
+    colours: ["Gold"]
+  },
+  {
+    id: 2,
+    name: "White Clutcher",
+    price: 150,
+    category: "Hair Accessories",
+    description: "A simple and pretty white hair clutcher for everyday styling.",
+    image: "clutcher-white.webp.jpeg",
+    colours: ["White"]
+  },
+  {
+    id: 3,
+    name: "Black Clutcher",
+    price: 150,
+    category: "Hair Accessories",
+    description: "A classic black hair clutcher for everyday looks.",
+    image: "clutcher-black.webp.jpeg",
+    colours: ["Black"]
+  },
+  {
+    id: 4,
+    name: "Rings",
+    price: 150,
+    category: "Rings",
+    description: "A lovely ring to add elegance to your jewellery collection.",
+    image: "rings.jpeg.jpeg",
+    colours: ["Gold"]
+  },
+  {
+    id: 5,
+    name: "Golden Heart Earrings",
+    price: 350,
+    category: "Jewellery",
+    description: "Beautiful golden heart earrings for a graceful look.",
+    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700",
+    colours: ["Gold"]
+  },
+  {
+    id: 6,
+    name: "Elegant Pendant",
+    price: 499,
+    category: "Jewellery",
+    description: "An elegant pendant for everyday and special occasions.",
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700",
+    colours: ["Gold"]
+  },
+  {
+    id: 7,
+    name: "Pretty Pearl Bracelet",
+    price: 299,
+    category: "Bracelets",
+    description: "A beautiful pearl bracelet with a timeless style.",
+    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700",
+    colours: ["White"]
+  },
+  {
+    id: 8,
+    name: "Cute Daily Ring",
+    price: 250,
+    category: "Rings",
+    description: "A minimal ring suitable for everyday styling.",
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700",
+    colours: ["Gold"]
+  },
+  {
+    id: 9,
+    name: "Classic Hair Clutcher",
+    price: 199,
+    category: "Hair Accessories",
+    description: "A stylish hair accessory for everyday use.",
+    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700",
+    colours: ["Brown"]
+  },
+  {
+    id: 10,
+    name: "Pretty Scrunchie",
+    price: 120,
+    category: "Hair Accessories",
+    description: "A cute scrunchie to complete your hairstyle.",
+    image: "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=700",
+    colours: ["Pink"]
+  },
+  {
+    id: 11,
+    name: "Flower Hair Clip",
+    price: 150,
+    category: "Hair Accessories",
+    description: "A lovely flower-inspired hair accessory.",
+    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700",
+    colours: ["Pink"]
+  },
+  {
+    id: 12,
+    name: "Charming Bracelet",
+    price: 350,
+    category: "Bracelets",
+    description: "A charming bracelet for a beautiful finishing touch.",
+    image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700",
+    colours: ["Gold"]
+  },
+  {
+    id: 13,
+    name: "Elegant Ring",
+    price: 399,
+    category: "Rings",
+    description: "A stylish ring with a delicate design.",
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700",
+    colours: ["Gold"]
+  },
+  {
+    id: 14,
+    name: "Mini Hair Claw",
+    price: 99,
+    category: "Hair Accessories",
+    description: "A mini hair claw for simple everyday hairstyles.",
+    image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=700",
+    colours: ["Brown"]
+  },
+  {
+    id: 15,
+    name: "Classic Necklace",
+    price: 480,
+    category: "Jewellery",
+    description: "A classic necklace to complement your style.",
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700",
+    colours: ["Gold"]
+  }
 ];
 
 let category = "All";
