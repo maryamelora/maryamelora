@@ -314,11 +314,11 @@ function showProduct(){
  document.getElementById("description").textContent = product.description;
 
  const mainImage = document.getElementById("image");
- mainImage.src = product.image;
+ mainImage.src = product.images[0];
 
  const gallery = document.getElementById("gallery");
 
- product.gallery.forEach((src,index) => {
+product.images.forEach((src,index) => {
   const thumb = document.createElement("img");
   thumb.src = src;
   thumb.className = "thumb" + (index === 0 ? " active" : "");
@@ -374,21 +374,13 @@ function orderNow(){
  if(!product) return;
 
  const orderParams = new URLSearchParams({
-  id:product.id,
-  name:product.name,
-  price:product.price,
-  colour:selectedColour,
-  quantity:quantity
+  id: product.id,
+  quantity: quantity
  });
 
- window.location.href = "order.html?" + orderParams.toString();
+ window.location.href =
+  "checkout.html?" + orderParams.toString();
 }
-
-function goReviews(){
- if(!product) return;
- window.location.href = "reviews.html?product=" + product.id;
-}
-
 showProduct();
 </script>
 
