@@ -593,6 +593,12 @@ async function placeOrder(e){
 
  const name = document.getElementById("customerName").value.trim();
  const address = document.getElementById("customerAddress").value.trim();
+ const phone = document.getElementById("customerPhone").value.trim();
+
+if (!/^03\d{9}$/.test(phone)) {
+  alert("Please enter a valid 11-digit mobile number starting with 03.");
+  return;
+}
  const button = document.getElementById("placeOrderButton");
 
  if(!name || !address){
