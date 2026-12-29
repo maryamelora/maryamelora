@@ -581,93 +581,90 @@ function outsideClose(e,id){
  if(e.target.id === id) closeModal(id);
 }
 
-async function placeOrder(e){
- e.preventDefault();
+async function placeOrder(e) {
+  e.preventDefault();
 
- if(!cart.length){
-  alert("Your bag is empty!");
-  return;
- }
+  if (!cart.length) {
+    alert("Your bag is empty!");
+    return;
+  }
 
- const name = document.getElementById("customerName").value.trim();
- const address = document.getElementById("customerAddress").value.trim();
- const phone = document.getElementById("customerPhone").value.trim();
+  const name = document.getElementById("customerName").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const button = document.getElementById("placeOrderButton");
 
-if (!/^03\d{9}$/.test(phone)) {
-  alert("Please enter a valid 11-digit mobile number starting with 03.");
-  return;
+  if (!name || !address) {
+    alert("Please enter your name and delivery address.");
+    return;
+  }
+
+  if (!/^03\d{9}$/.test(phone)) {
+    alert("Please enter a valid 11-digit mobile number.");
+    return;
+  }
+
+  const total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+
+  const items = cart.map(p => ({
+    productId: p.id,
+    name: p.name,
+    price: p.price,
+    colour: p.colour,
+    quantity: p.qty
+  }));
+
+  button.disabled = true;
+  button.textContent = "PLACING YOUR ORDER...";
+
+  try {
+    const orderNumber = Date.now().toString() +
+      Math.floor(1000 + Math.random() * 9000).toString();
+
+    await addDoc(collection(db, "orders"), {
+      customerName: name,
+      phone: phone,
+      address: address,
+      items: items,
+      total: total,
+      status: "Pending",
+      orderNumber: orderNumber,
+      createdAt: serverTimestamp()
+    });
+
+    await setDoc(doc(db, "orderTracking", orderNumber), {
+      orderNumber: orderNumber,
+      status: "Pending",
+      total: total,
+      items: items,
+      createdAt: serverTimestamp()
+    });
+
+    alert(
+      "Your order has been placed successfully! ♡\n\n" +
+      "Your Order ID:\n" + orderNumber +
+      "\n\nPlease save your Order ID for tracking."
+    );
+
+    try {
+      await navigator.clipboard.writeText(orderNumber);
+    } catch (copyError) {
+      console.log("Copy unavailable:", copyError);
+    }
+
+    cart = [];
+    updateCart();
+    closeModal("checkoutOverlay");
+    document.getElementById("checkoutForm").reset();
+
+  } catch (error) {
+    console.error("Order Error:", error);
+    alert("Order could not be placed. Please try again.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "PLACE ORDER ♡";
+  }
 }
- const button = document.getElementById("placeOrderButton");
-
- if(!name || !address){
-  alert("Please enter your name and delivery address.");
-  return;
- }
-
- const total = cart.reduce((s,p) => s + p.price*p.qty,0);
-
- const items = cart.map(p => ({
-  productId:p.id,
-  name:p.name,
-  price:p.price,
-  colour:p.colour,
-  quantity:p.qty
- }));
-
- button.disabled = true;
- button.textContent = "PLACING YOUR ORDER...";
-
-try {
-  const orderNumber = Date.now().toString() +
-    Math.floor(1000 + Math.random() * 9000).toString();
-
-  const orderRef = await addDoc(collection(db, "orders"), {
-    customerName: name,
-    phone: phone,
-    address: address,
-    items: items,
-    total: total,
-    status: "Pending",
-    orderNumber: orderNumber,
-    createdAt: serverTimestamp()
-  });
-
-  await setDoc(doc(db, "orderTracking", orderNumber), {
-    orderNumber: orderNumber,
-    status: "Pending",
-    total: total,
-    items: items,
-    createdAt: serverTimestamp()
-  });
-
-  // Order success message yahan aayega
-
-} catch (error) {
-  console.error("Order Error:", error);
-  alert("Order place nahi ho saka. Please try again.");
-}
-alert(
-  "Your order has been placed successfully! ♡\n\n" +
-  "Your Numeric Order ID:\n" + orderNumber +
-  "\n\nPlease save your Order ID for tracking."
-);
-
-navigator.clipboard?.writeText(orderNumber).catch(() => {});
- 
-  cart = [];
-  updateCart();
-  closeModal("checkoutOverlay");
-  document.getElementById("checkoutForm").reset();
-
- }catch(error){
-  console.error("Order Error:",error);
-  alert("Order could not be placed. Please check your internet connection and try again.");
- }finally{
-  button.disabled = false;
-  button.textContent = "PLACE ORDER ♡";
- }
-}
-
 /* Make functions available to the existing HTML buttons */
 window.renderProducts = renderProducts;
 window.setCategory = setCategory;
