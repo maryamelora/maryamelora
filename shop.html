@@ -267,7 +267,7 @@ footer a{color:var(--gold);text-decoration:none}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 import {
- getFirestore, collection, addDoc, serverTimestamp
+ getFirestore, collection, addDoc, doc, setDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
 /* Your existing Maryam Elora Firebase project */
@@ -617,24 +617,43 @@ if (!/^03\d{9}$/.test(phone)) {
  button.disabled = true;
  button.textContent = "PLACING YOUR ORDER...";
 
- try{
-  const orderRef = await addDoc(collection(db,"orders"),{
-   customerName: name,
-   phone: phone,
-   address: address,
-   items: items,
-   total: total,
-   status: "Pending",
-   createdAt: serverTimestamp()
-});
+try {
+  const orderNumber = Date.now().toString() +
+    Math.floor(1000 + Math.random() * 9000).toString();
 
+  const orderRef = await addDoc(collection(db, "orders"), {
+    customerName: name,
+    phone: phone,
+    address: address,
+    items: items,
+    total: total,
+    status: "Pending",
+    orderNumber: orderNumber,
+    createdAt: serverTimestamp()
+  });
+
+  await setDoc(doc(db, "orderTracking", orderNumber), {
+    orderNumber: orderNumber,
+    status: "Pending",
+    total: total,
+    items: items,
+    createdAt: serverTimestamp()
+  });
+
+  // Order success message yahan aayega
+
+} catch (error) {
+  console.error("Order Error:", error);
+  alert("Order place nahi ho saka. Please try again.");
+}
 alert(
   "Your order has been placed successfully! ♡\n\n" +
-  "Your Order ID:\n" + orderRef.id +
-  "\n\nPlease save this Order ID."
+  "Your Numeric Order ID:\n" + orderNumber +
+  "\n\nPlease save your Order ID for tracking."
 );
-  alert("Your order has been placed successfully! ♡");
 
+navigator.clipboard?.writeText(orderNumber).catch(() => {});
+ 
   cart = [];
   updateCart();
   closeModal("checkoutOverlay");
