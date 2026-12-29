@@ -307,7 +307,8 @@ import {
   onSnapshot,
   updateDoc,
   deleteDoc,
-  doc
+  doc,
+  setDoc
 }
 from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
@@ -552,6 +553,7 @@ function renderOrders() {
   }).join("");
 }
 
+
 // ORDER ACTIONS
 ordersList.addEventListener("click", async event => {
   const button = event.target.closest("button[data-action]");
@@ -573,14 +575,34 @@ ordersList.addEventListener("click", async event => {
   try {
     const orderRef = doc(db, "orders", id);
 
-    if (action === "confirm") {
-      await updateDoc(orderRef, { status: "Confirmed" });
-      showMessage("Order confirmed successfully.");
-    }
+    if (action === "confirm" || action === "deliver") {
 
-    if (action === "deliver") {
-      await updateDoc(orderRef, { status: "Delivered" });
-      showMessage("Order marked as delivered.");
+      const newStatus = action === "confirm"
+        ? "Confirmed"
+        : "Delivered";
+
+      if (!order.orderNumber) {
+        throw new Error("Order tracking number is missing.");
+      }
+
+      const trackingRef = doc(
+        db,
+        "orderTracking",
+        String(order.orderNumber)
+      );
+
+      // Update both collections
+      await Promise.all([
+        updateDoc(orderRef, {
+          status: newStatus
+        }),
+
+        setDoc(trackingRef, {
+          status: newStatus
+        }, { merge: true })
+      ]);
+
+      showMessage("Order status updated to " + newStatus + ".");
     }
 
     if (action === "delete") {
@@ -589,6 +611,7 @@ ordersList.addEventListener("click", async event => {
     }
 
   } catch (error) {
+    console.error("Status Update Error:", error);
     showMessage("Action failed: " + error.message, true);
     button.disabled = false;
   }
