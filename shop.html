@@ -632,14 +632,14 @@ async function placeOrder(e) {
       createdAt: serverTimestamp()
     });
 
-    await setDoc(doc(db, "orderTracking", orderNumber), {
-      orderNumber: orderNumber,
-      status: "Pending",
-      total: total,
-      items: items,
-      createdAt: serverTimestamp()
-    });
-
+   await setDoc(doc(db, "orderTracking", orderNumber), {
+  orderNumber: orderNumber,
+  phoneLast4: phone.slice(-4),
+  status: "Pending",
+  total: total,
+  items: items,
+  createdAt: serverTimestamp()
+});
     alert(
       "Your order has been placed successfully! ♡\n\n" +
       "Your Order ID:\n" + orderNumber +
