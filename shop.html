@@ -110,6 +110,52 @@ footer a{color:var(--gold);text-decoration:none}
  .product-info h3{font-size:15px}.product-actions{flex-direction:column}
  .detail-layout{grid-template-columns:1fr}.detail-layout img{height:260px}
 }
+.payment{background:#eee2d4;padding:13px;border-radius:12px;font-size:12px;line-height:1.8}
+
+/* YAHAN ORDER SUCCESS CSS PASTE KARO */
+
+.order-success{
+  text-align:center;
+  padding:25px 15px;
+}
+
+.order-success h2{
+  font:600 29px 'Playfair Display',serif;
+  color:var(--dark);
+}
+
+.order-id{
+  background:#eee2d4;
+  border:1px dashed var(--gold);
+  padding:16px 10px;
+  border-radius:12px;
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:1px;
+  color:var(--dark);
+  margin:20px 0;
+  user-select:text;
+  -webkit-user-select:text;
+  overflow-wrap:anywhere;
+}
+
+.copy-order-btn{
+  width:100%;
+  border:0;
+  background:var(--dark);
+  color:white;
+  padding:14px;
+  border-radius:25px;
+  font-weight:700;
+}
+
+.track-order-link{
+  display:block;
+  margin-top:15px;
+  color:#795638;
+  font-size:13px;
+  text-decoration:underline;
+}
 </style>
 </head>
 
@@ -264,6 +310,45 @@ footer a{color:var(--gold);text-decoration:none}
  </div>
 </div>
 
+<!-- ORDER SUCCESS POPUP -->
+<div class="overlay" id="successOverlay">
+  <div class="modal" style="max-width:450px">
+    <div class="order-success">
+      <div style="font-size:45px">🎀</div>
+
+      <h2>Order Placed Successfully!</h2>
+
+      <p style="font-size:13px;color:#80664e">
+        Thank you for shopping with Maryam Elora ♡
+      </p>
+
+      <p style="font-size:12px;margin-top:25px">
+        YOUR ORDER ID
+      </p>
+
+      <div class="order-id" id="successOrderId"></div>
+
+      <button class="copy-order-btn" onclick="copyOrderId()">
+        COPY ORDER ID
+      </button>
+
+      <p id="copyMessage" style="font-size:12px;color:#694a30"></p>
+
+      <p style="font-size:12px;color:#80664e">
+        Please save your Order ID to track your order.
+      </p>
+
+      <a class="track-order-link" href="track-order.html">
+        TRACK YOUR ORDER
+      </a>
+
+      <button class="primary" onclick="closeSuccess()">
+        CONTINUE SHOPPING ♡
+      </button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 import {
@@ -280,6 +365,38 @@ const firebaseConfig = {
  appId: "1:519786858403:web:085f30ec1ceb247ae57c16",
  measurementId: "G-SF4M0QEBN9"
 };
+
+let currentOrderNumber = "";
+
+function showOrderSuccess(orderNumber) {
+  currentOrderNumber = orderNumber;
+  document.getElementById("successOrderId").textContent = orderNumber;
+  document.getElementById("copyMessage").textContent = "";
+  document.getElementById("successOverlay").classList.add("show");
+}
+
+async function copyOrderId() {
+  const orderIdElement = document.getElementById("successOrderId");
+
+  try {
+    await navigator.clipboard.writeText(currentOrderNumber);
+    document.getElementById("copyMessage").textContent =
+      "✓ Order ID copied successfully!";
+  } catch (error) {
+    const range = document.createRange();
+    range.selectNodeContents(orderIdElement);
+
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+
+    document.getElementById("copyMessage").textContent =
+      "Order ID selected. Press Ctrl + C to copy.";
+  }
+}
+function closeSuccess() {
+  document.getElementById("successOverlay").classList.remove("show");
+}
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
@@ -632,30 +749,22 @@ async function placeOrder(e) {
       createdAt: serverTimestamp()
     });
 
-  await setDoc(doc(db, "orderTracking", orderNumber), {
-  orderNumber: orderNumber,
-  phoneLast4: phone.slice(-4),
-  status: "Pending",
-  total: total,
-  items: items,
-  createdAt: serverTimestamp()
-});
-    alert(
-      "Your order has been placed successfully! ♡\n\n" +
-      "Your Order ID:\n" + orderNumber +
-      "\n\nPlease save your Order ID for tracking."
-    );
-
-    try {
-      await navigator.clipboard.writeText(orderNumber);
-    } catch (copyError) {
-      console.log("Copy unavailable:", copyError);
-    }
+    await setDoc(doc(db, "orderTracking", orderNumber), {
+      orderNumber: orderNumber,
+      phoneLast4: phone.slice(-4),
+      status: "Pending",
+      total: total,
+      items: items,
+      createdAt: serverTimestamp()
+    });
 
     cart = [];
     updateCart();
+
     closeModal("checkoutOverlay");
     document.getElementById("checkoutForm").reset();
+
+    showOrderSuccess(orderNumber);
 
   } catch (error) {
     console.error("Order Error:", error);
@@ -665,6 +774,7 @@ async function placeOrder(e) {
     button.textContent = "PLACE ORDER ♡";
   }
 }
+
 /* Make functions available to the existing HTML buttons */
 window.renderProducts = renderProducts;
 window.setCategory = setCategory;
@@ -680,6 +790,8 @@ window.openCheckout = openCheckout;
 window.closeModal = closeModal;
 window.outsideClose = outsideClose;
 window.placeOrder = placeOrder;
+window.copyOrderId = copyOrderId;
+window.closeSuccess = closeSuccess;
 
 document.getElementById("search").addEventListener("input",renderProducts);
 
