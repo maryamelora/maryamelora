@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#241712">
 <title>Track Your Order | Maryam Elora</title>
 
 <style>
@@ -79,6 +80,7 @@ input {
   font-size: 16px;
   margin-bottom: 18px;
   outline: none;
+  border-radius: 4px;
 }
 
 input:focus {
@@ -94,6 +96,7 @@ button {
   font-size: 15px;
   letter-spacing: 1px;
   cursor: pointer;
+  border-radius: 4px;
 }
 
 button:hover {
@@ -128,12 +131,31 @@ button:disabled {
   line-height: 1.5;
 }
 
+.order-id {
+  background: #faf5ed;
+  border: 1px dashed #c6a477;
+  padding: 12px;
+  margin-top: 12px;
+  user-select: text;
+  -webkit-user-select: text;
+  overflow-wrap: anywhere;
+  cursor: text;
+  font-weight: bold;
+}
+
+.copy-btn {
+  margin-top: 10px;
+  background: #c6a477;
+  color: #241712;
+  font-size: 12px;
+}
+
 .status {
   display: inline-block;
   padding: 8px 14px;
   background: #f1e5d5;
   color: #704a2c;
-  margin-top: 8px;
+  margin-top: 12px;
   font-weight: bold;
 }
 
@@ -274,18 +296,18 @@ trackBtn.addEventListener("click", async () => {
 
   try {
 
-    const orderRef = doc(db, "orders", orderId);
-    const orderSnap = await getDoc(orderRef);
+    const trackingRef = doc(db, "orderTracking", orderId);
+    const trackingSnap = await getDoc(trackingRef);
 
-    if (!orderSnap.exists()) {
+    if (!trackingSnap.exists()) {
       message.textContent =
         "Order not found. Please check your Order ID.";
       return;
     }
 
-    const order = orderSnap.data();
+    const order = trackingSnap.data();
 
-    if (String(order.phone || "") !== phone) {
+    if (String(order.phoneLast4 || "") !== phone.slice(-4)) {
       message.textContent =
         "Order ID or mobile number does not match.";
       return;
@@ -295,7 +317,7 @@ trackBtn.addEventListener("click", async () => {
     card.className = "order-card";
 
     const heading = document.createElement("h3");
-    heading.textContent = "Order Details";
+    heading.textContent = "Your Order Details";
     card.appendChild(heading);
 
     const items = Array.isArray(order.items)
@@ -305,10 +327,8 @@ trackBtn.addEventListener("click", async () => {
       : "Not available";
 
     const details = [
-      "Customer: " + (order.customerName || "Customer"),
       "Items: " + items,
-      "Total: Rs. " + (order.total ?? 0),
-      "Order ID: " + orderId
+      "Total: Rs. " + (order.total ?? 0)
     ];
 
     details.forEach(detail => {
@@ -316,6 +336,32 @@ trackBtn.addEventListener("click", async () => {
       p.textContent = detail;
       card.appendChild(p);
     });
+
+    const orderLabel = document.createElement("p");
+    orderLabel.textContent = "Order ID:";
+    card.appendChild(orderLabel);
+
+    const orderNumber = document.createElement("div");
+    orderNumber.className = "order-id";
+    orderNumber.textContent = order.orderNumber || orderId;
+    card.appendChild(orderNumber);
+
+    const copyButton = document.createElement("button");
+    copyButton.className = "copy-btn";
+    copyButton.textContent = "COPY ORDER ID";
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(order.orderNumber || orderId);
+        copyButton.textContent = "COPIED SUCCESSFULLY!";
+      } catch (error) {
+        orderNumber.focus?.();
+        message.textContent =
+          "Please manually select the Order ID above and press Ctrl + C.";
+      }
+    });
+
+    card.appendChild(copyButton);
 
     const status = document.createElement("span");
     status.className = "status";
@@ -334,7 +380,7 @@ trackBtn.addEventListener("click", async () => {
 
     if (error.code === "permission-denied") {
       message.textContent =
-        "Order access is not enabled yet. Please try again later.";
+        "Firebase permission denied. Please check Firestore Rules.";
     } else {
       message.textContent =
         "Unable to check order. Please try again later.";
